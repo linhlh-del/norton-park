@@ -15,3 +15,6 @@ dist-sites
 src/generated/cms-content.json
 public/images/cms/
 public/cms-status.json
+
+# Ảnh / kết quả audit thiết bị (scripts/audit-devices.mjs)
+tmp/

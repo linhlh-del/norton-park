@@ -37,7 +37,7 @@ export default function ConsultForm({ formId = 'register' }) {
       <h2 className="heading-2">{t('form.title')}</h2>
       <p className="m-0 leading-relaxed">{t('form.intro')}</p>
 
-      <form noValidate className="relative flex flex-col gap-2" onSubmit={submit}>
+      <form noValidate className="relative flex flex-col gap-2" data-form-type={formId} onSubmit={submit}>
         <label className="field">{t('form.name')}
           <input type="text" name="name" autoComplete="name" maxLength={100} {...field('name')} />
         </label>

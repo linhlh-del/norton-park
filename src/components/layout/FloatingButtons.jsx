@@ -102,7 +102,7 @@ export default function FloatingButtons() {
   return (
     /* máy tính (≥ 1024px): ↑ · Gọi · Zalo · Bảng giá. Điện thoại / máy tính bảng: chỉ nút ↑, nổi ngay trên thanh liên
        hệ dưới đáy (Gọi · Zalo · Bảng giá đã nằm ở thanh đó) */
-    <div aria-hidden={hidden || undefined}
+    <div aria-hidden={hidden || undefined} data-cta-location="floating"
       className={`floating-buttons fixed bottom-[calc(var(--np-bar)+0.75rem)] right-4 z-40 flex flex-col items-center gap-3.5 transition-[opacity,transform] duration-500 lg:bottom-6 lg:right-5 ${hidden ? 'pointer-events-none translate-x-3 opacity-0' : ''}`}>
       {/* ── Lên đầu trang ── */}
       <button

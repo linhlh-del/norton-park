@@ -2,12 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { useSite, useT } from '@/i18n';
 import { isVnPhone } from '@/lib/lead';
 import useLeadSubmit from '@/hooks/useLeadSubmit';
-import { track } from '@/lib/analytics';
+import { trackPopupOpen } from '@/lib/analytics';
 import { hasImage } from '@/lib/images';
 
 const LOGO = '/images/imgi_2_norton-park-logo-primary.svg';
 const SIDE = '/images/imgi_32_amenity-overview-portrait.jpg';
 import { CloseIcon } from '@/components/ui/Icons';
+
+/* form_type trên Sheet: popup / popup_auto / popup_header / popup_floating_price… */
+const popupFormId = (position) => (position.startsWith('popup') ? position : `popup_${position}`);
 
 const PopupCtx = createContext({ open: () => {}, close: () => {} });
 /** Mở popup liên hệ từ bất kỳ đâu: const { open } = useContactPopup(); open('header') */
@@ -37,7 +40,8 @@ export function ContactPopupProvider({ children, autoOpen = true }) {
     setPosition(from);
     setOpen(true);
     storage.set();
-    track('popup_open', { form_position: from });
+    /* form_type = giá trị cột form_type trên Sheet của form trong popup (popup / popup_auto / popup_floating_price…) */
+    trackPopupOpen(popupFormId(from), { auto: from === 'popup_auto' });
   }, []);
   const close = useCallback(() => {
     setOpen(false);
@@ -86,8 +90,8 @@ function ContactPopup({ position, onClose }) {
   const panel = useRef(null);
   const firstInput = useRef(null);
   const [errors, setErrors] = useState({});
-  /* form_type trên Sheet: popup / popup_auto / popup_header / popup_floating_price… */
-  const { send, status, error } = useLeadSubmit(position.startsWith('popup') ? position : `popup_${position}`);
+  const formId = popupFormId(position);
+  const { send, status, error } = useLeadSubmit(formId);
   const [logoOk, setLogoOk] = useState(() => hasImage(LOGO));
   const [mediaOk, setMediaOk] = useState(() => hasImage(SIDE));
 
@@ -95,7 +99,8 @@ function ContactPopup({ position, onClose }) {
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    firstInput.current?.focus();
+    /* focus tự động không tính là form_start (src/lib/analytics.js chờ khách thật sự nhập) */
+    if (firstInput.current) { firstInput.current.dataset.autoFocus = ''; firstInput.current.focus(); }
     const onKey = (e) => {
       if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
       if (e.key !== 'Tab' || !panel.current) return;
@@ -142,7 +147,7 @@ function ContactPopup({ position, onClose }) {
           )}
           <p id="popSub" className="m-0 leading-relaxed">{t('popup.intro')}</p>
 
-            <form noValidate onSubmit={submit} className="flex flex-col gap-3">
+            <form noValidate onSubmit={submit} data-form-type={formId} className="flex flex-col gap-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="flex flex-col gap-1">
                   <label htmlFor="pName" className="sr-only">{t('form.name')}</label>

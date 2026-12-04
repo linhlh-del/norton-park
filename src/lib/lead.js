@@ -1,9 +1,10 @@
-import { leadAttribution, track } from './analytics';
+import { leadAttribution, pushGenerateLead } from './analytics';
 
 /**
  * Gửi lead → Cloudflare Worker (be/norton-park-lead-worker) → Apps Script → Google Sheet.
  * Đặt endpoint trong .env.production:  VITE_LEAD_ENDPOINT=https://<worker>.workers.dev/lead
- * Chưa có endpoint (dev): chỉ ghi console và coi như thành công để test giao diện.
+ * Chưa có endpoint (dev): chỉ ghi console và coi như thành công để test giao diện (KHÔNG bắn generate_lead).
+ * generate_lead chỉ bắn khi Worker trả { success: true } — trang /cam-on không bắn conversion.
  *
  * payload: { name, phone, email?, unitType?, message?, website? (honeypot) }
  * formId: popup / popup_auto / register / quote / floating_price… → cột form_type trên Sheet.
@@ -28,28 +29,27 @@ export async function submitLead(payload, formId = 'unknown') {
 
   if (!ENDPOINT) {
     console.info('[lead] Chưa cấu hình VITE_LEAD_ENDPOINT — dữ liệu:', body);
-  } else {
-    let res;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-    try {
-      res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: controller.signal,
-      });
-    } catch {
-      throw new Error('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');
-    } finally {
-      clearTimeout(timer);
-    }
-    const out = await res.json().catch(() => null);
-    if (!res.ok || !out?.success) throw new Error(out?.error || 'Gửi thông tin không thành công, vui lòng thử lại.');
+    return { ok: true };
   }
-
-  /* không gửi thông tin cá nhân (tên, SĐT, email) vào dataLayer */
-  track('generate_lead', { form_id: formId, unit_type: body.apartment_types || undefined });
+  let res;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch {
+    throw new Error('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');
+  } finally {
+    clearTimeout(timer);
+  }
+  const out = await res.json().catch(() => null);
+  if (!res.ok || !out?.success) throw new Error(out?.error || 'Gửi thông tin không thành công, vui lòng thử lại.');
+  /* không gửi tên / email vào dataLayer; SĐT chỉ ở dạng E.164 trong user_data rồi xoá ngay (Enhanced Conversions) */
+  pushGenerateLead({ formType: formId, apartmentType: body.apartment_types, leadId: out.id || out.lead_id, phone: body.phone });
   return { ok: true };
 }
 

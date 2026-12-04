@@ -1,0 +1,137 @@
+{
+  "_comment": "Nội dung riêng nortonpark-binhduong.vn — góc tiếp cận: vị trí & kết nối Bình Dương (người làm việc quanh VSIP 1, Thuận Giao). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
+  "texts": {
+    "hero.eyebrow": "Tâm điểm kết nối của Thuận Giao",
+    "hero.title1": "Sống giữa nhịp",
+    "hero.title2": "Bình Dương",
+    "hero.h1": "Căn hộ Norton Park Bình Dương – Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM",
+    "design.eyebrow": "Dáng hình trên đại lộ",
+    "design.title": "Hoa dầu giữa phố thị",
+    "design.seo": "Kiến trúc Norton Park Bình Dương: dáng tháp cánh hoa dầu",
+    "landscape.eyebrow": "Khoảng xanh bên đại lộ",
+    "landscape.title": "Rừng xanh giữa trục giao thương",
+    "landscape.seo": "Rừng Miyawaki 2,5 ha cạnh Đại lộ Bình Dương",
+    "spirit.eyebrow": "Nhịp sống mới",
+    "spirit.title": "Tiện ích gần nhà cho người đi làm mỗi ngày",
+    "spirit.seo": "Ba trạm sạc tiện ích Norton Park Bình Dương",
+    "spirit.intro": "Sau giờ làm ở VSIP 1 hay quanh Thuận Giao, chỉ vài bước từ căn hộ là tới “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí, hứng khởi mỗi ngày.",
+    "facts.eyebrow": "Số liệu dự án",
+    "facts.title": "Quy mô và con số",
+    "facts.seo": "Quy mô dự án Norton Park Bình Dương qua các con số",
+    "location.eyebrow": "Kết nối Bình Dương – TP.HCM",
+    "location.title": "Liền kề AEON Mall Thuận Giao, gần VSIP 1",
+    "location.seo": "Vị trí Norton Park Bình Dương: AEON Mall Thuận Giao, KCN VSIP 1",
+    "lifestyle.eyebrow": "Tiện ích sau giờ làm",
+    "lifestyle.title": "Nạp lại năng lượng sau giờ làm",
+    "lifestyle.seo": "Tiện ích nội khu Norton Park Bình Dương",
+    "blocks.eyebrow": "Hai phân khu B và C",
+    "blocks.title": "Phân khu B sát AEON, phân khu C sắp ra mắt",
+    "blocks.seo": "Phân khu B, C của Norton Park tại Thuận Giao",
+    "res.eyebrow": "Căn hộ Thuận Giao",
+    "res.title": "Căn hộ tiện đi làm, gần trung tâm mua sắm",
+    "res.seo": "Mặt bằng căn hộ Norton Park Bình Dương: Studio đến 3PN",
+    "news.eyebrow": "Tin dự án",
+    "news.title": "Norton Park giữa nhịp phát triển Bình Dương",
+    "news.seo": "Tin tức Norton Park Bình Dương",
+    "form.title": "Đăng ký xem dự án",
+    "form.intro": "Để lại thông tin để nhận tài liệu dự án và lịch hẹn tham quan Norton Park tại Thuận Giao.",
+    "contact.title": "Liên hệ Norton Park",
+    "dev.eyebrow": "Chủ dự án",
+    "dev.title": "Kiến tạo bởi",
+    "dev.seo": "Gamuda Land – chủ đầu tư Norton Park",
+    "calc.eyebrow": "Giá dự kiến",
+    "calc.title": "Tính giá căn hộ gần nơi làm việc",
+    "calc.seo": "Bảng tính giá căn hộ Norton Park Bình Dương",
+    "calc.intro": "Chọn loại căn, layout để xem nhanh mặt bằng, diện tích và giá dự kiến căn hộ tại Thuận Giao.",
+    "faq.eyebrow": "Hỏi nhanh đáp gọn",
+    "faq.title": "Giải đáp về Norton Park Bình Dương của Gamuda Land",
+    "pc.eyebrow": "Giá căn hộ Thuận Giao",
+    "pc.h1a": "Bảng tính giá Norton Park Bình Dương:",
+    "pc.h1b": "Chọn căn gần nơi bạn làm việc",
+    "pc.intro": "Xem diện tích tim tường (GFA), thông thuỷ (NSA), mặt bằng và giá dự kiến của 63 layout ở ba toà B1, B2, B3 — Phân khu B, Thuận Giao.",
+    "pc.tableTitle": "Diện tích và giá tham khảo 9 loại hình Phân khu B — Norton Park Bình Dương",
+    "pc.toolTitle": "Chọn căn hộ hợp nhịp đi làm",
+    "pc.toolIntro": "Chọn loại căn, rồi layout, để xem mặt bằng, diện tích và giá dự kiến từng căn.",
+    "pc.q.eyebrow": "Báo giá từ dự án",
+    "pc.q.title": "Nhận báo giá căn hộ Thuận Giao",
+    "pc.q.intro": "Cố vấn dự án sẽ gọi lại, gửi báo giá, tình trạng căn và chính sách bán hàng đang áp dụng.",
+    "np.eyebrow": "Tin tức Bình Dương",
+    "np.title": "Tin mới về Norton Park và Bình Dương",
+    "np.intro": "Tiến độ, pháp lý dự án và hạ tầng kết nối Bình Dương – TP.HCM, cùng góc nhìn thị trường mới nhất.",
+    "np.ctaTitle": "Hẹn xem dự án",
+    "np.ctaBody": "Để lại thông tin để nhận tài liệu và lịch tham quan tại Thuận Giao.",
+    "details.overview.title": "Dự án trong một bảng",
+    "details.overview.zonesTitle": "Phân khu bên đại lộ",
+    "details.overview.designTitle": "Quy hoạch đáng chú ý",
+    "details.price.title": "Giá tham khảo các loại căn hộ",
+    "details.price.factorsTitle": "Yếu tố quyết định giá căn",
+    "details.policy.plansTitle": "5 lựa chọn thanh toán",
+    "details.policy.milestonesTitle": "Lịch thanh toán theo mốc",
+    "details.policy.noteTitle": "Chú ý",
+    "details.developer.title": "Hồ sơ Gamuda Land",
+    "details.developer.projectsTitle": "Dự án Gamuda Land đã phát triển",
+    "details.developer.gquasTitle": "Quy trình chất lượng GQUAS",
+    "details.progress.timelineTitle": "Mốc chính của dự án",
+    "details.progress.updateTitle": "Công trường Thuận Giao tháng 11/2026",
+    "details.progress.legalTitle": "Pháp lý dự án đã công bố"
+  },
+  "seo": {
+    "/": {
+      "title": "Căn hộ Norton Park Bình Dương — Kết nối Đại lộ Bình Dương",
+      "description": "Norton Park Bình Dương của Gamuda Land tại Số 5 Đại lộ Bình Dương, P. Thuận Giao: liền kề AEON Mall Thuận Giao, gần VSIP 1, quy mô 7,9 ha, mật độ xây dựng 20%."
+    },
+    "/vi-tri": {
+      "title": "Vị trí Norton Park Bình Dương — Kề AEON Mall Thuận Giao",
+      "description": "Norton Park Bình Dương ở Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: kề AEON Mall Thuận Giao, gần KCN VSIP 1. Xem bản đồ kết nối vùng và đặt lịch.",
+      "h1": "Norton Park Bình Dương nằm ở đâu? Số 5 Đại lộ Bình Dương, Thuận Giao"
+    },
+    "/tien-ich": {
+      "title": "Tiện ích Norton Park Bình Dương — Hồ bơi, Work Hub, BBQ",
+      "description": "Tiện ích Norton Park Bình Dương cho người đi làm: hồ bơi trung tâm, Work Hub, quảng trường BBQ, Podium Shop giữa 2,5 ha rừng Miyawaki. Đặt lịch tham quan.",
+      "h1": "Tiện ích nội khu Norton Park Bình Dương"
+    },
+    "/mat-bang": {
+      "title": "Mặt bằng Norton Park Bình Dương — Studio, 1PN đến 3PN",
+      "description": "Mặt bằng Norton Park Bình Dương, Phân khu B: Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn và Shophouse, kèm diện tích GFA, NSA từng căn. Nhận ngay.",
+      "h1": "Mặt bằng căn hộ Norton Park Bình Dương, Phân khu B"
+    },
+    "/tong-quan": {
+      "title": "Norton Park Bình Dương — Tổng quan dự án Gamuda Land",
+      "description": "Tổng quan Norton Park Bình Dương: 7,9 ha mặt tiền Đại lộ Bình Dương, 6 toà tháp 19 tầng, 1.286 sản phẩm, mật độ xây dựng 20%, bàn giao dự kiến Q3/2029.",
+      "h1": "Norton Park Bình Dương: tổng quan dự án của Gamuda Land"
+    },
+    "/gia-ban": {
+      "title": "Giá Norton Park Bình Dương 11/2026 — Từ 66 triệu/m²",
+      "description": "Bảng giá Norton Park Bình Dương tháng 11/2026: đơn giá từ 66 triệu/m², Studio từ khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. Xem giá và nhận báo giá.",
+      "h1": "Giá căn hộ Norton Park Bình Dương — Bảng giá 11/2026"
+    },
+    "/chinh-sach-ban-hang": {
+      "title": "Chính sách Norton Park Bình Dương — 5 cách thanh toán",
+      "description": "Chính sách bán hàng Norton Park Bình Dương: 5 phương thức thanh toán, chiết khấu tới 10%, hỗ trợ lãi vay ngân hàng, ký HĐMB 12/2026, bàn giao 09/2029.",
+      "h1": "Chính sách bán hàng Norton Park Bình Dương và cách thanh toán"
+    },
+    "/chu-dau-tu": {
+      "title": "Gamuda Land — Chủ đầu tư Norton Park Bình Dương",
+      "description": "Norton Park Bình Dương do Gamuda Land phát triển, thuộc Tập đoàn Gamuda Berhad (Malaysia), có 11 dự án tại Việt Nam như Gamuda City, Celadon City.",
+      "h1": "Ai phát triển Norton Park? Gamuda Land"
+    },
+    "/tien-do": {
+      "title": "Tiến độ Norton Park Bình Dương — Công trường, pháp lý",
+      "description": "Tiến độ Norton Park Bình Dương tháng 11/2026: cọc, tường vây, tầng hầm Phân khu B đang thi công; ký HĐMB dự kiến 12/2026, bàn giao Q3/2029; hồ sơ pháp lý.",
+      "h1": "Tiến độ thi công Norton Park Bình Dương và pháp lý"
+    },
+    "/hoi-dap": {
+      "title": "Hỏi đáp Norton Park Bình Dương — Vị trí, giá, pháp lý",
+      "description": "Câu hỏi thường gặp về Norton Park Bình Dương: vị trí Thuận Giao, quy mô, giá bán, 5 phương thức thanh toán, sở hữu lâu dài, bàn giao, vay ngân hàng, nhà mẫu.",
+      "h1": "Hỏi đáp về Norton Park Bình Dương"
+    },
+    "/bang-tinh-gia": {
+      "title": "Tính giá Norton Park Bình Dương — 63 layout từng căn",
+      "description": "Tính giá dự kiến Norton Park Bình Dương theo loại căn, layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức."
+    },
+    "/tin-tuc": {
+      "title": "Tin Norton Park Bình Dương — Tiến độ, hạ tầng, thị trường",
+      "description": "Tin mới về Norton Park Bình Dương: tiến độ xây dựng, pháp lý, hạ tầng kết nối Thuận Giao – TP.HCM và diễn biến thị trường căn hộ phía Bắc, cập nhật đều."
+    }
+  }
+}

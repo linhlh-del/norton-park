@@ -4,6 +4,7 @@
    - Sự kiện: pageview · heartbeat (30 giây khi tab đang mở, để biết ai đang online) · section_view · cta_click · lead · leave
    - Gom theo lô, gửi bằng sendBeacon (text/plain, không preflight CORS), không chặn hiển thị.
    Bật khi có VITE_CMS_COLLECT_URL (vite.config.js tự đặt từ CMS_SUPABASE_URL lúc build).
+   Máy nội bộ (?no_track=1 → localStorage no_track=1) không gửi gì.
    ============================================================ */
 const URL_ = import.meta.env?.VITE_CMS_COLLECT_URL || '';
 const PROJECT = import.meta.env?.VITE_CMS_PROJECT || 'norton-park';
@@ -17,6 +18,15 @@ let timer = 0;
 const rand = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
 const read = (s, k) => { try { return s.getItem(k); } catch { return null; } };
 const write = (s, k, v) => { try { s.setItem(k, v); } catch { /* chế độ riêng tư */ } };
+
+/** Máy nội bộ: mở site với ?no_track=1 (lưu localStorage), gỡ bằng ?no_track=0 */
+export function isNoTrack() {
+  if (typeof window === 'undefined') return false;
+  const q = new URLSearchParams(location.search).get('no_track');
+  if (q === '1') write(localStorage, 'no_track', '1');
+  if (q === '0') { try { localStorage.removeItem('no_track'); } catch { /* bị chặn */ } }
+  return read(localStorage, 'no_track') === '1';
+}
 
 /* kênh truy cập từ UTM / click id / referrer (khớp cột channel trong Supabase) */
 function channelOf(q, ref) {
@@ -94,9 +104,13 @@ function onClick(e) {
   else if (el.tagName === 'BUTTON' && el.type !== 'submit') cmsTrack('cta_click', el.textContent.trim().slice(0, 60));
 }
 
-/** Khởi động tracker: heartbeat + section_view + leave. clicks: tự ghi nhận bấm nút / gọi / Zalo */
-export function initCmsTracker({ clicks = false } = {}) {
-  if (!URL_ || typeof window === 'undefined' || ctx) return;
+/**
+ * Khởi động tracker: heartbeat + section_view + leave.
+ * clicks: tự ghi nhận bấm nút / gọi / Zalo (site không có lớp analytics riêng).
+ * sections: tự ghi section_view — tắt khi lớp analytics đã gửi section_view qua cmsTrack (norton: src/lib/analytics.js).
+ */
+export function initCmsTracker({ clicks = false, sections = true } = {}) {
+  if (!URL_ || typeof window === 'undefined' || ctx || isNoTrack()) return;
   ctx = session();
   if (clicks) document.addEventListener('click', onClick, { capture: true, passive: true });
 
@@ -104,6 +118,7 @@ export function initCmsTracker({ clicks = false } = {}) {
   addEventListener('pagehide', () => { cmsTrack('leave'); flush(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
+  if (!sections) return;
   /* section khách đã xem tới (mỗi section 1 lần / trang) */
   const seen = new Set();
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {

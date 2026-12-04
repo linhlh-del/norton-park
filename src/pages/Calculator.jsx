@@ -187,7 +187,7 @@ export default function Calculator() {
               <a href="#tool" className="inline-flex min-h-11 items-center font-sub text-xs font-semibold tracking-[0.16em]">{t('pc.q.change')}</a>
             </div>
             {/* gửi thành công → trang cảm ơn /cam-on */}
-            <form className="relative flex flex-col gap-4.5" onSubmit={(e) => {
+            <form className="relative flex flex-col gap-4.5" data-form-type="quote" onSubmit={(e) => {
               e.preventDefault();
               const fd = Object.fromEntries(new FormData(e.currentTarget));
               quote.send({ name: fd.name, phone: fd.phone, email: fd.email, unitType: type.name, layout: layout.code, website: fd.website });

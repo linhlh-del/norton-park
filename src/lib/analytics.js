@@ -1,22 +1,34 @@
 /* ============================================================
-   ANALYTICS — Google Tag Manager + dataLayer + ghi nhận nguồn truy cập (UTM / click id / referrer).
+   ANALYTICS — dataLayer cho Google Tag Manager + dashboard CMS + ghi nhận nguồn truy cập (UTM / click id / referrer).
 
-   Cấu hình (.env.production):
-     VITE_GTM_ID=GTM-XXXXXXX      bật GTM (bỏ trống = không tải gì, chỉ ghi dataLayer)
-   GA4, Google Ads, Meta Pixel, TikTok… cấu hình TRONG GTM, không gắn trực tiếp vào code.
-   Danh sách sự kiện và cách dựng tag/trigger: docs/ANALYTICS.md
+   Code site CHỈ dataLayer.push; GTM chuyển tiếp sang GA4 / Google Ads (cấu hình trong GTM, không gắn trực tiếp vào code).
+   GTM ID theo domain: VITE_GTM_ID trong sites/<domain>/site.env (CMS head.gtmId ghi đè lúc build — vite.config.js).
+   Bảng sự kiện, file import GTM, việc còn lại cho GTM/GA4: deploy/TRACKING-SETUP.md
+
+   Sự kiện đẩy từ code (chuẩn chung các landing, theo Palm River):
+     virtual_page_view  lần đầu vào trang + mỗi lần đổi route  { page_location, page_path, page_title, content_group }
+     section_view       section hiện ≥ 40% (hoặc ≥ 40% chiều cao màn hình) trong ≥ 1 giây, 1 lần/section/trang { section_id }
+     click_call         bấm a[href^="tel:"]                    { cta_location }
+     click_zalo         bấm link zalo.me / zalo.vn             { cta_location }
+     click_cta          bấm nút / link khác (trừ nút submit)   { cta_location, cta_text, link_url, outbound, cta_label? }
+     popup_open         mở popup đăng ký / bảng giá            { form_type, cta_location }
+     form_start         lần đầu tương tác với ô của 1 form     { form_type }
+     generate_lead      CHỈ khi endpoint lead trả thành công   { form_type, apartment_type, lead_source, transaction_id, user_data }
+     web_vitals         LCP / INP / CLS người dùng thật        { metric_name, metric_value, metric_rating, metric_id }
+     attribution_ready  nguồn first/last touch (giữ từ bản cũ, GTM có thể bỏ qua)
+   ?no_track=1 → đánh dấu máy nội bộ (traffic_type=internal, CMS không ghi); ?no_track=0 → gỡ.
    ============================================================ */
 
-import { cmsPageView, cmsTrack, initCmsTracker } from './cmsTracker';
+import { cmsPageView, cmsTrack, initCmsTracker, isNoTrack } from './cmsTracker';
 import { scriptUrl } from './trustedTypes';
 
 const GTM_ID = import.meta.env?.VITE_GTM_ID || '';
 
-/* sự kiện dataLayer → dashboard CMS (chỉ nhãn, không dữ liệu cá nhân) */
-const CMS_EVENTS = { generate_lead: 'lead', cta_click: 'cta_click', value_nav: 'cta_click', sticky_bar: 'cta_click', click_call: 'cta_click', click_outbound: 'cta_click', popup_open: 'cta_click' };
 const FIRST_KEY = 'np_first_touch';
 const LAST_KEY = 'np_last_touch';
+const NO_TRACK_KEY = 'no_track';
 const TTL = 90 * 24 * 3600 * 1000; // first-touch giữ 90 ngày (bằng cửa sổ chuyển đổi mặc định của GA4)
+const SECTION_DWELL_MS = 1000;
 
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id'];
 /* click id của nền tảng quảng cáo → suy ra nguồn khi link thiếu UTM */
@@ -29,15 +41,32 @@ const REFERRERS = [
   [/(^|\.)zalo\.(me|vn)$/, 'zalo', 'social'], [/(^|\.)tiktok\.com$/, 'tiktok', 'social'], [/(^|\.)youtube\.com$/, 'youtube', 'social'],
   [/(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/, 'linkedin', 'social'], [/(^|\.)(t\.co|x\.com|twitter\.com)$/, 'twitter', 'social'],
 ];
+const ZALO_RE = /^https?:\/\/([a-z0-9-]+\.)*zalo\.(me|vn)(\/|$)/i;
 
 export const dataLayer = () => (window.dataLayer = window.dataLayer || []);
 
-/** Đẩy sự kiện vào dataLayer (GTM đọc). Tên sự kiện theo chuẩn GA4: chữ thường, gạch dưới. */
+/* ---------- dashboard CMS: một chỗ duy nhất map sự kiện dataLayer → cmsTrack (chỉ nhãn, không dữ liệu cá nhân) ---------- */
+const CMS_MAP = {
+  section_view: (p) => ['section_view', p.section_id],
+  click_call: (p) => ['cta_click', `click_call:${p.cta_location}`],
+  click_zalo: (p) => ['cta_click', `click_zalo:${p.cta_location}`],
+  click_cta: (p) => ['cta_click', `click_cta:${p.cta_location}:${p.cta_label || p.cta_text}`],
+  popup_open: (p) => ['cta_click', `popup_open:${p.form_type}:${p.cta_location}`],
+  form_start: (p) => ['form_start', p.form_type],
+  generate_lead: (p) => ['lead', p.form_type],
+};
+
+/** Đẩy sự kiện vào dataLayer (GTM đọc) và dashboard CMS. Tên sự kiện theo chuẩn GA4: chữ thường, gạch dưới. Không bao giờ ném lỗi. */
 export function track(event, params = {}) {
   if (typeof window === 'undefined') return;
-  dataLayer().push({ event, ...params });
-  const type = CMS_EVENTS[event];
-  if (type) cmsTrack(type, event === 'generate_lead' ? params.form_id : `${event}:${params.label || params.form_position || params.link_domain || params.phone || ''}`);
+  try {
+    dataLayer().push({ event, ...params });
+    const map = CMS_MAP[event];
+    if (map) {
+      const [type, label] = map(params);
+      cmsTrack(type, label || '');
+    }
+  } catch { /* không để lỗi tracking làm hỏng trang */ }
 }
 
 const store = {
@@ -45,6 +74,17 @@ const store = {
   set(k, v, s = localStorage) { try { s.setItem(k, JSON.stringify(v)); } catch { /* chế độ riêng tư / bị chặn */ } },
 };
 
+/* ---------- traffic nội bộ: ?no_track=1 (lưu localStorage) → traffic_type=internal trước mọi sự kiện ---------- */
+function markInternalTraffic() {
+  try {
+    const q = new URLSearchParams(location.search).get(NO_TRACK_KEY);
+    if (q === '1') localStorage.setItem(NO_TRACK_KEY, '1');
+    if (q === '0') localStorage.removeItem(NO_TRACK_KEY);
+  } catch { /* bị chặn localStorage */ }
+  if (isNoTrack()) dataLayer().push({ traffic_type: 'internal' });
+}
+
+/* ---------- nguồn truy cập ---------- */
 /** Xác định nguồn của lượt truy cập hiện tại */
 function detectTouch() {
   const q = new URLSearchParams(location.search);
@@ -116,28 +156,198 @@ export function leadAttribution() {
   };
 }
 
+/* ---------- virtual_page_view ---------- */
+/** Nhóm nội dung theo route thật của repo (vi + /en). Không có route bài viết riêng: tin tức nằm trong /tin-tuc. */
+export function contentGroupOf(path) {
+  const p = (path.replace(/^\/en(?=\/|$)/, '') || '/').replace(/\/+$/, '') || '/';
+  if (p === '/' || /^\/(cau-chuyen|ban-do|dang-ky)$/.test(p)) return 'Trang chủ';
+  if (p === '/tin-tuc') return 'Tin tức - danh sách';
+  if (p.startsWith('/tin-tuc/')) return 'Tin tức - bài viết';
+  if (p === '/cam-on') return 'Cảm ơn';
+  return 'Khác';
+}
+
 /** page_view cho SPA — gọi mỗi lần đổi route (kể cả lần đầu). GA4 trong GTM tắt page_view tự động, dùng sự kiện này. */
 let lastPath = '';
 export function pageView(path, title) {
   if (path === lastPath) return;
   lastPath = path;
-  track('virtual_page_view', { page_path: path, page_location: location.href, page_title: title });
+  track('virtual_page_view', {
+    page_location: location.href.split('#')[0],
+    page_path: path,
+    page_title: title || document.title,
+    content_group: contentGroupOf(path),
+  });
   cmsPageView(path);
 }
 
-/* tự ghi nhận bấm gọi / email / link ngoài / phần tử có data-track — không cần sửa từng component */
-function onClick(e) {
-  const el = e.target.closest?.('a, button, [data-track]');
-  if (!el) return;
-  if (el.dataset.track) { track(el.dataset.track, { label: el.dataset.trackLabel || el.textContent.trim().slice(0, 80) }); return; }
-  const href = el.getAttribute('href') || '';
-  if (href.startsWith('tel:')) track('click_call', { phone: href.slice(4) });
-  else if (href.startsWith('mailto:')) track('click_email');
-  else if (/^https?:/.test(href) && !href.includes(location.hostname)) {
-    track('click_outbound', { link_url: href, link_domain: new URL(href).hostname });
-  }
+/* ---------- vị trí CTA: [data-cta-location] → form → header → footer → id section → other ---------- */
+export function ctaLocationOf(el) {
+  const tagged = el.closest?.('[data-cta-location]');
+  if (tagged) return tagged.getAttribute('data-cta-location');
+  if (el.closest?.('form')) return 'form';
+  if (el.closest?.('header')) return 'header';
+  if (el.closest?.('footer')) return 'footer';
+  const section = el.closest?.('section[id]');
+  return section ? section.id : 'other';
 }
 
+let lastCtaLocation = 'other';
+
+/* ---------- click_call / click_zalo / click_cta ---------- */
+function onClick(e) {
+  try {
+    const el = e.target?.closest?.('a, button, [role="button"], [data-track]');
+    if (!el) return;
+    const loc = ctaLocationOf(el);
+    lastCtaLocation = loc;
+    const href = el.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) { track('click_call', { cta_location: loc }); return; }
+    if (ZALO_RE.test(href)) { track('click_zalo', { cta_location: loc }); return; }
+    /* nút submit form không tính — đã có form_start / generate_lead */
+    if (el.tagName === 'BUTTON' && (el.type || 'submit') === 'submit' && el.form) return;
+    const text = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('title') || '')
+      .replace(/\s+/g, ' ').trim().slice(0, 100);
+    let linkUrl = '';
+    let outbound = false;
+    if (href && !href.startsWith('#') && !/^javascript:/i.test(href)) {
+      try {
+        const url = new URL(href, location.href);
+        linkUrl = url.href.split(/[?#]/)[0];
+        outbound = /^https?:$/.test(url.protocol) && url.hostname !== location.hostname;
+      } catch { /* href lạ */ }
+    }
+    track('click_cta', {
+      cta_location: loc,
+      cta_text: text || '(không có chữ)',
+      link_url: linkUrl,
+      outbound: outbound ? 'yes' : 'no',
+      /* nhãn cố định của nút (data-track-label) — ổn định hơn cta_text khi đổi câu chữ / ngôn ngữ */
+      ...(el.dataset.trackLabel ? { cta_label: el.dataset.trackLabel } : {}),
+    });
+  } catch { /* noop */ }
+}
+
+/* ---------- popup_open ---------- */
+/**
+ * Gọi khi popup đăng ký / bảng giá mở. formType = giá trị form_type của form trong popup (trùng cột form_type trên Sheet).
+ * cta_location = vị trí nút vừa bấm (popup tự mở: "auto").
+ */
+export function trackPopupOpen(formType, { auto = false } = {}) {
+  track('popup_open', { form_type: formType, cta_location: auto ? 'auto' : lastCtaLocation });
+}
+
+/* ---------- form_start: lần đầu focus (do người dùng) hoặc nhập vào ô của form ---------- */
+const startedForms = new WeakSet();
+function formStart(field) {
+  if (!field?.closest || !/^(INPUT|SELECT|TEXTAREA)$/.test(field.tagName)) return;
+  if (field.type === 'hidden' || field.tabIndex === -1) return; // ô ẩn / honeypot
+  const form = field.closest('form');
+  if (!form || startedForms.has(form)) return;
+  startedForms.add(form);
+  track('form_start', { form_type: form.getAttribute('data-form-type') || 'unknown' });
+}
+function onFocusIn(e) {
+  const field = e.target;
+  /* focus tự động khi mở popup (data-auto-focus) không phải hành động của khách → chờ khách nhập (sự kiện input) */
+  if (field?.dataset?.autoFocus !== undefined) { delete field.dataset.autoFocus; return; }
+  formStart(field);
+}
+function onInput(e) { formStart(e.target); }
+
+/* ---------- section_view: ≥ 40% trong ≥ 1 giây, mỗi section 1 lần / trang ---------- */
+function initSectionView() {
+  if (!('IntersectionObserver' in window)) return;
+  const timers = new Map();
+  const seen = new Set();
+  const observed = new WeakSet();
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const id = entry.target.id;
+      const key = `${location.pathname}#${id}`;
+      if (!id || seen.has(key)) continue;
+      /* section cao hơn màn hình không bao giờ đạt 40% diện tích → tính theo 40% chiều cao viewport */
+      const visible = entry.isIntersecting
+        && (entry.intersectionRatio >= 0.4 || entry.intersectionRect.height >= innerHeight * 0.4);
+      if (visible && !timers.has(key)) {
+        timers.set(key, setTimeout(() => {
+          timers.delete(key);
+          seen.add(key);
+          track('section_view', { section_id: id });
+        }, SECTION_DWELL_MS));
+      } else if (!visible && timers.has(key)) {
+        clearTimeout(timers.get(key));
+        timers.delete(key);
+      }
+    }
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+  /* chỉ section cấp ngoài (bỏ section con trong bản đồ vị trí, vd. #secTime) */
+  const observe = () => document.querySelectorAll('main section[id]').forEach((s) => {
+    if (!observed.has(s) && !s.parentElement?.closest('section[id]')) { observed.add(s); io.observe(s); }
+  });
+  observe();
+  /* section render muộn (lazy / đổi route) → quét lại */
+  new MutationObserver(observe).observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+}
+
+/* ---------- web_vitals: thư viện web-vitals, import động (không nằm trong bundle chính) ---------- */
+async function initWebVitals() {
+  try {
+    const { onLCP, onINP, onCLS } = await import('web-vitals');
+    const send = ({ name, value, rating, id }) => track('web_vitals', {
+      metric_name: name,
+      metric_value: Math.round(name === 'CLS' ? value * 1000 : value),
+      metric_rating: rating,
+      metric_id: id,
+    });
+    onLCP(send);
+    onINP(send);
+    onCLS(send);
+  } catch { /* trình duyệt cũ / chặn tải */ }
+}
+
+/* ---------- generate_lead ---------- */
+/** Số VN → E.164 (+84…). Trả "" nếu không hợp lệ. */
+export function toE164(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('84')) d = d.slice(2);
+  else if (d.startsWith('0')) d = d.slice(1);
+  if (d.length < 8 || d.length > 10) return '';
+  return `+84${d}`;
+}
+
+const uuid = () => {
+  try { if (crypto.randomUUID) return crypto.randomUUID(); } catch { /* noop */ }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+};
+
+/** Kênh của lead: utm_source gần nhất (last non-direct) → lần đầu → (direct) */
+export function leadSource() {
+  if (typeof window === 'undefined') return '(direct)';
+  const lt = store.get(LAST_KEY) || {};
+  const ft = store.get(FIRST_KEY) || {};
+  return lt.utm_source || ft.utm_source || '(direct)';
+}
+
+/**
+ * Gọi SAU KHI endpoint lead trả thành công (trang /cam-on KHÔNG bắn conversion).
+ * transaction_id = id endpoint trả về (nếu có) hoặc UUID → Google Ads loại trùng.
+ * SĐT chỉ ở dạng E.164 trong user_data (Enhanced Conversions), xoá khỏi dataLayer ngay sau đó.
+ */
+export function pushGenerateLead({ formType, apartmentType, leadId, phone }) {
+  const phoneE164 = toE164(phone);
+  track('generate_lead', {
+    form_type: formType || 'unknown',
+    apartment_type: apartmentType || '',
+    lead_source: leadSource(),
+    transaction_id: leadId ? String(leadId) : uuid(),
+    user_data: phoneE164 ? { phone_number: phoneE164 } : undefined,
+  });
+  try { dataLayer().push({ user_data: undefined }); } catch { /* noop */ }
+}
+
+/* ---------- GTM ---------- */
 function loadGtm() {
   if (!GTM_ID || document.getElementById('gtm-js')) return;
   dataLayer().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -152,22 +362,31 @@ function loadGtm() {
 }
 
 /**
- * Khởi động: ghi nguồn ngay (rẻ), đẩy thông tin nguồn vào dataLayer, rồi tải GTM khi trang đã tải xong và rảnh
- * (hoặc ngay khi người dùng tương tác) — không chặn hiển thị, giữ TBT/LCP thấp.
+ * Khởi động: đánh dấu traffic nội bộ, ghi nguồn (rẻ), gắn lắng nghe sự kiện, rồi tải GTM + web-vitals khi trang đã tải xong
+ * và rảnh (hoặc ngay khi người dùng tương tác) — không chặn hiển thị, giữ TBT/LCP thấp.
  */
+let started = false;
 export function initAnalytics() {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || started) return;
+  started = true;
+  markInternalTraffic();
   captureAttribution();
-  initCmsTracker();
+  /* section_view gửi CMS qua track() ở đây → tắt bộ đếm section riêng của tracker CMS (tránh bắn trùng) */
+  initCmsTracker({ sections: false });
   track('attribution_ready', attribution());
   document.addEventListener('click', onClick, { capture: true, passive: true });
+  document.addEventListener('focusin', onFocusIn, { capture: true, passive: true });
+  document.addEventListener('input', onInput, { capture: true, passive: true });
+  document.addEventListener('change', onInput, { capture: true, passive: true });
+  initSectionView();
 
-  let started = false;
+  let loaded = false;
   const start = () => {
-    if (started) return;
-    started = true;
+    if (loaded) return;
+    loaded = true;
     ['pointerdown', 'keydown', 'scroll'].forEach((ev) => removeEventListener(ev, start));
     loadGtm();
+    initWebVitals();
   };
   ['pointerdown', 'keydown', 'scroll'].forEach((ev) => addEventListener(ev, start, { once: true, passive: true }));
   const idle = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 3500 }) : setTimeout(start, 2000));

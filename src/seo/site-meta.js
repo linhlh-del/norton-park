@@ -329,9 +329,11 @@ for (const [path, page] of Object.entries(pages)) {
   if (v.title) { page.title = v.title; delete page.ogTitle; }
   if (v.description) { page.description = v.description; delete page.ogDescription; }
   if (v.ogImage) page.ogImage = v.ogImage;
+  if (v.h1 && page.h1) page.h1 = v.h1;
   if (page.en) {
     if (e.title) { page.en.title = e.title; delete page.en.ogTitle; }
     if (e.description) { page.en.description = e.description; delete page.en.ogDescription; }
+    if (e.h1 && page.en.h1) page.en.h1 = e.h1;
   }
 }
 

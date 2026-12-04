@@ -1,0 +1,137 @@
+{
+  "_comment": "Nội dung riêng nortonparkhome.vn — góc tiếp cận: tổ ấm cho gia đình trẻ (mật độ thấp, cây xanh, căn 2PN–3PN, Duplex). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
+  "texts": {
+    "hero.eyebrow": "Tổ ấm xanh cho gia đình hiện đại",
+    "hero.title1": "Nơi gia đình",
+    "hero.title2": "lớn lên",
+    "hero.h1": "Căn hộ Norton Park cho gia đình – Phường Thuận Giao, TP.HCM, bởi Gamuda Land",
+    "design.eyebrow": "Ngôi nhà có câu chuyện",
+    "design.title": "Cánh hoa dầu về nhà",
+    "design.seo": "Kiến trúc hoa dầu của căn hộ gia đình Norton Park",
+    "landscape.eyebrow": "Sân chơi dưới tán cây",
+    "landscape.title": "Khoảng xanh để con trẻ lớn lên",
+    "landscape.seo": "Cảnh quan 2,5 ha cho gia đình tại Norton Park",
+    "spirit.eyebrow": "Nếp sống gia đình",
+    "spirit.title": "Mọi tiện ích cả nhà cần, chỉ cách vài bước chân",
+    "spirit.seo": "Ba trạm sạc tiện ích cho gia đình ở Norton Park",
+    "spirit.intro": "Từ căn hộ, cả nhà chỉ cần vài bước là tới “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí và hứng khởi cho những ngày bên nhau.",
+    "facts.eyebrow": "Điều nên biết",
+    "facts.title": "Những con số đáng giá",
+    "facts.seo": "Quy mô và mật độ của dự án căn hộ Norton Park",
+    "location.eyebrow": "Gần nơi mua sắm, làm việc",
+    "location.title": "Mua sắm, làm việc đều trong quãng ngắn",
+    "location.seo": "Vị trí căn hộ gia đình Norton Park, Phường Thuận Giao, TP.HCM",
+    "lifestyle.eyebrow": "Tiện ích cho cả nhà",
+    "lifestyle.title": "Cuối tuần trọn vẹn ngay tại nhà",
+    "lifestyle.seo": "Tiện ích gia đình tại Norton Park",
+    "blocks.eyebrow": "Chọn khu cho tổ ấm",
+    "blocks.title": "Hai phân khu, một cộng đồng gắn kết",
+    "blocks.seo": "Hai phân khu căn hộ gia đình tại Norton Park",
+    "res.eyebrow": "Căn hộ gia đình",
+    "res.title": "Không gian đủ rộng cho mỗi thành viên",
+    "res.seo": "Căn hộ Norton Park cho gia đình: 2PN, 3PN đến Duplex",
+    "news.eyebrow": "Bản tin",
+    "news.title": "Điều gia đình bạn nên biết về Norton Park",
+    "news.seo": "Bản tin căn hộ Norton Park",
+    "form.title": "Tư vấn chọn căn",
+    "form.intro": "Gửi thông tin để nhận tài liệu, mặt bằng căn gia đình và lịch xem nhà mẫu phù hợp với bạn.",
+    "contact.title": "Liên hệ tư vấn",
+    "dev.eyebrow": "Thương hiệu",
+    "dev.title": "Bảo chứng bởi",
+    "dev.seo": "Gamuda Land phát triển căn hộ Norton Park",
+    "calc.eyebrow": "Tính giá tổ ấm",
+    "calc.title": "Ngân sách cho ngôi nhà mơ ước",
+    "calc.seo": "Tính giá căn hộ gia đình Norton Park",
+    "calc.intro": "Chọn số phòng ngủ và layout để xem mặt bằng minh hoạ, diện tích, giá dự kiến cho gia đình bạn.",
+    "faq.eyebrow": "Gia đình thường hỏi",
+    "faq.title": "Điều cần biết trước khi chọn nhà ở Norton Park",
+    "pc.eyebrow": "Giá căn hộ gia đình",
+    "pc.h1a": "Tính giá căn hộ gia đình Norton Park:",
+    "pc.h1b": "Chọn tổ ấm vừa vặn cho cả nhà",
+    "pc.intro": "Tra diện tích tim tường (GFA), thông thuỷ (NSA), mặt bằng và giá dự kiến 63 layout ở ba toà B1, B2, B3 để chọn căn hợp số người trong nhà.",
+    "pc.tableTitle": "Diện tích từng loại căn và giá tham khảo — 9 loại hình cho mọi gia đình",
+    "pc.toolTitle": "Chọn căn vừa với gia đình bạn",
+    "pc.toolIntro": "Chọn loại căn và layout để xem mặt bằng, diện tích và giá dự kiến cho cả nhà.",
+    "pc.q.eyebrow": "Báo giá cho gia đình",
+    "pc.q.title": "Nhận báo giá căn hộ cả nhà ưng",
+    "pc.q.intro": "Chuyên viên sẽ liên hệ gửi báo giá, tình trạng căn và chính sách bán hàng phù hợp với gia đình bạn.",
+    "np.eyebrow": "Bản tin gia đình",
+    "np.title": "Bản tin Norton Park cho người tìm tổ ấm",
+    "np.intro": "Tiến độ, pháp lý, tiện ích khu vực và câu chuyện thị trường giúp gia đình bạn chọn nhà an tâm hơn.",
+    "np.ctaTitle": "Hẹn xem nhà mẫu",
+    "np.ctaBody": "Nhận tài liệu dự án, mặt bằng căn gia đình và lịch xem nhà mẫu.",
+    "details.overview.title": "Điều cần nắm về dự án",
+    "details.overview.zonesTitle": "Hai khu để lựa chọn",
+    "details.overview.designTitle": "Thiết kế vì cư dân",
+    "details.price.title": "Giá tham khảo cho từng loại căn",
+    "details.price.factorsTitle": "Điều làm nên giá mỗi căn",
+    "details.policy.plansTitle": "Năm phương án thanh toán",
+    "details.policy.milestonesTitle": "Các đợt thanh toán chính",
+    "details.policy.noteTitle": "Ghi nhớ",
+    "details.developer.title": "Về nhà phát triển",
+    "details.developer.projectsTitle": "Những khu đô thị Gamuda Land",
+    "details.developer.gquasTitle": "Kiểm định chất lượng GQUAS",
+    "details.progress.timelineTitle": "Lộ trình nhận nhà",
+    "details.progress.updateTitle": "Tình hình công trường tháng 11/2026",
+    "details.progress.legalTitle": "Giấy tờ pháp lý đã công bố"
+  },
+  "seo": {
+    "/": {
+      "title": "Norton Park Home — Căn hộ cho gia đình tại Thuận Giao",
+      "description": "Căn hộ Norton Park cho gia đình trẻ tại Phường Thuận Giao, TP.HCM: mật độ xây dựng 20%, 2,5 ha cây xanh, căn Studio đến 3PN, Duplex của Gamuda Land."
+    },
+    "/vi-tri": {
+      "title": "Vị trí căn hộ gia đình Norton Park — Phường Thuận Giao",
+      "description": "Căn hộ gia đình Norton Park tại Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: cạnh AEON Mall Thuận Giao, gần KCN VSIP 1. Xem bản đồ tiện ích quanh dự án.",
+      "h1": "Vị trí Norton Park — tổ ấm gia đình tại Phường Thuận Giao, TP.HCM"
+    },
+    "/tien-ich": {
+      "title": "Tiện ích Norton Park cho gia đình — Hồ bơi, rừng Miyawaki",
+      "description": "Tiện ích Norton Park cho cả nhà: hồ bơi trung tâm, lối dạo cây xanh, 2,5 ha rừng Miyawaki, quảng trường BBQ và Podium Shop. Đặt lịch xem nhà mẫu cùng gia đình.",
+      "h1": "Tiện ích nội khu Norton Park cho gia đình"
+    },
+    "/mat-bang": {
+      "title": "Mặt bằng căn hộ gia đình Norton Park — 2PN, 3PN, Duplex",
+      "description": "Mặt bằng Norton Park Phân khu B cho gia đình: 2PN, 2PN+, 3PN, Duplex, căn sân vườn, cùng Studio, 1PN và Shophouse; đủ diện tích GFA, NSA từng căn.",
+      "h1": "Mặt bằng căn hộ gia đình Norton Park — Phân khu B"
+    },
+    "/tong-quan": {
+      "title": "Tổng quan Norton Park — Cộng đồng gia đình của Gamuda Land",
+      "description": "Norton Park cho gia đình: 7,9 ha, mật độ xây dựng 20%, 2,5 ha cảnh quan, 6 toà tháp 19 tầng, 1.286 sản phẩm, sở hữu lâu dài, bàn giao dự kiến Q3/2029.",
+      "h1": "Tổng quan Norton Park, cộng đồng gia đình Gamuda Land"
+    },
+    "/gia-ban": {
+      "title": "Giá Norton Park cho gia đình — Từ 66 triệu/m²",
+      "description": "Giá căn hộ Norton Park cho gia đình theo bảng giá 11/2026: từ 66 triệu/m²; 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ, Studio từ khoảng 2,78 tỷ. Nhận báo giá chi tiết.",
+      "h1": "Giá căn hộ gia đình Norton Park — Bảng giá tham khảo 11/2026"
+    },
+    "/chinh-sach-ban-hang": {
+      "title": "Mua nhà Norton Park — 5 phương thức thanh toán cho gia đình",
+      "description": "Mua căn hộ Norton Park cho gia đình: 5 phương thức thanh toán, chiết khấu từ 1% đến 10%, vay ngân hàng có hỗ trợ lãi suất, HĐMB 12/2026, bàn giao 09/2029.",
+      "h1": "Thanh toán khi mua căn hộ gia đình Norton Park: 5 phương thức"
+    },
+    "/chu-dau-tu": {
+      "title": "Gamuda Land — Người kiến tạo Norton Park",
+      "description": "Gamuda Land, thuộc Tập đoàn Gamuda Berhad (Malaysia), là nhà phát triển Norton Park và 11 dự án tại Việt Nam như Gamuda City, Celadon City.",
+      "h1": "Gamuda Land — nhà phát triển Norton Park"
+    },
+    "/tien-do": {
+      "title": "Tiến độ Norton Park — Khi nào gia đình bạn nhận nhà?",
+      "description": "Norton Park tháng 11/2026 đang thi công cọc, tường vây, tầng hầm Phân khu B; dự kiến ký HĐMB 12/2026 và bàn giao Q3/2029. Xem tiến độ và pháp lý dự án.",
+      "h1": "Tiến độ Norton Park và lộ trình bàn giao căn hộ"
+    },
+    "/hoi-dap": {
+      "title": "Hỏi đáp Norton Park cho gia đình — Giá, sở hữu, bàn giao",
+      "description": "Gia đình hỏi gì về Norton Park: vị trí, quy mô, loại căn, giá bán, 5 phương thức thanh toán, sở hữu lâu dài, tiêu chuẩn bàn giao, vay ngân hàng, nhà mẫu.",
+      "h1": "Gia đình hỏi gì về Norton Park?"
+    },
+    "/bang-tinh-gia": {
+      "title": "Tính giá căn hộ gia đình Norton Park — đủ 63 layout",
+      "description": "Tính giá dự kiến căn hộ gia đình Norton Park theo loại căn và layout: diện tích GFA/NSA, mặt bằng minh hoạ, từ 66 triệu/m². Nhận báo giá chính thức."
+    },
+    "/tin-tuc": {
+      "title": "Bản tin Norton Park — Tiến độ, tiện ích, thị trường",
+      "description": "Bản tin Norton Park cho gia đình: sự kiện, tiến độ xây dựng, pháp lý, tiện ích quanh Thuận Giao và diễn biến thị trường căn hộ, cập nhật thường xuyên."
+    }
+  }
+}

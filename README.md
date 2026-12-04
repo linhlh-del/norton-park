@@ -85,6 +85,14 @@ header, menu di động và nút chat nổi). Tự mở sau 8 giây, mỗi phiê
 Gửi form: `src/lib/lead.js` — đặt `VITE_LEAD_ENDPOINT=https://…` trong file `.env` (POST JSON). Chưa đặt thì dữ liệu chỉ
 ghi ra console để test giao diện.
 
+## Tracking và nội dung theo domain
+
+- Sự kiện dataLayer (GTM → GA4 / Google Ads), dashboard CMS, việc còn lại cho GTM/GA4/GSC: `deploy/TRACKING-SETUP.md`
+  (file import GTM: `deploy/gtm-norton-park-import.json`). Code: `src/lib/analytics.js`, `src/lib/cmsTracker.js`.
+- Nội dung riêng domain vệ tinh (title, description, H1, H2, slogan, eyebrow): `sites/<domain>/content.json`, gộp ở
+  `src/cms/content.js`. Kiểm tra: `node scripts/check-site-content.mjs` (trước build), `node scripts/audit-headings.mjs`
+  (sau `npm run build:sites`).
+
 ## Việc còn chờ
 
 - Thông tin pháp nhân: `[TÊN PHÁP NHÂN]`, `[ĐỊA CHỈ PHÁP NHÂN]` trong `src/data/site.js`.

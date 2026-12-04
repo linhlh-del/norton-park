@@ -88,7 +88,7 @@ export default function ValueNav() {
   return (
     <>
       {/* điện thoại / máy tính bảng: thanh sticky Gọi | Zalo | Nhận bảng giá */}
-      <nav ref={barRef} aria-label={t('values.quick')}
+      <nav ref={barRef} aria-label={t('values.quick')} data-cta-location="floating"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line-dark bg-hoadau/95 pb-[env(safe-area-inset-bottom)] text-on-dark lg:hidden">
         {/* danh mục lối tắt — trượt lên phía trên thanh */}
         <div id="explore-sheet" hidden={!explore}
@@ -136,7 +136,7 @@ export default function ValueNav() {
       </nav>
 
       {/* máy tính: cột nhãn dọc mép trái, hiện sau hero */}
-      <nav aria-label={t('values.nav')}
+      <nav aria-label={t('values.nav')} data-cta-location="value_nav"
         className={`fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 transition-all duration-700 xl:block ${pastHero && active !== 'position' ? 'opacity-100' : 'pointer-events-none -translate-x-4 opacity-0'}`}>
         {/* chỉ từ 1280px: ở 1024–1279px khung nội dung sát mép, cột icon sẽ đè lên chữ.
             items-start: mỗi nút chỉ rộng bằng biểu tượng (không bị kéo giãn theo nút rộng nhất) */}

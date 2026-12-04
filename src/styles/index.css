@@ -2,6 +2,8 @@
 @import "./theme.css";
 @import "./fonts.css";
 @import "./floating-buttons.css";
+/* tài liệu / file import GTM không chứa class giao diện — không quét (tránh sinh class thừa như .container) */
+@source not "../../deploy";
 
 /* ---------- nền tảng ---------- */
 @layer base {

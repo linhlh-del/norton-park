@@ -4,8 +4,15 @@ import { Link, useLang, useSite } from '@/i18n';
 import { details, fullFaq } from '@/data/details';
 import { PRICE_PER_M2 } from '@/data/site';
 import { useContactPopup } from '@/components/popup/ContactPopup';
+import { applyTextOverrides } from '@/cms/content';
 
-const useDetails = () => details[useLang()] || details.vi;
+/* chữ ghi đè theo khoá "details.<đường dẫn>" (CMS hoặc sites/<domain>/content.json), tính một lần mỗi ngôn ngữ */
+const cache = {};
+const useDetails = () => {
+  const l = useLang();
+  const lang = details[l] ? l : 'vi';
+  return (cache[lang] ||= applyTextOverrides(details[lang], 'details.', lang));
+};
 
 /* tỷ đồng, 2 chữ số thập phân: 2.779.920.000 → "2,78 tỷ" / "VND 2.78 bn" */
 function billions(vnd, lang) {

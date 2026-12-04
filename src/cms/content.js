@@ -10,11 +10,30 @@
    ============================================================ */
 import { applyList, inLists } from './lists-core';
 import { CMS_LISTS } from './lists';
-import { resolveSiteContent, siteHost } from './site-content';
+import { SITE_GROUPS, resolveSiteContent, siteHost, siteOverride } from './site-content';
+import siteFile from 'virtual:site-content';
 
 const files = import.meta.glob('../generated/cms-content.json', { eager: true, import: 'default' });
+const host = siteHost(import.meta.env?.VITE_SITE_URL);
+
+const groupsOf = (o) => Object.fromEntries(SITE_GROUPS.filter((g) => o?.[g] && typeof o[g] === 'object').map((g) => [g, o[g]]));
+
+/**
+ * Thứ tự gộp khi build domain X: CMS sites[X] > sites/X/content.json (git) > CMS chung > mặc định trong code.
+ * Hai lớp riêng của X gộp với nhau bằng chính resolveSiteContent (file làm nền, CMS sites[X] đè lên), kết quả đặt vào
+ * content.sites[X] rồi resolveSiteContent(content, X) như cũ. src/cms/site-content.js giữ nguyên (dùng chung nhiều repo).
+ */
+export function withSiteFile(content, h, file) {
+  const base = content && typeof content === 'object' ? content : {};
+  const fileLayer = groupsOf(file);
+  if (!h || !Object.keys(fileLayer).length) return base;
+  const cmsSite = siteOverride(base, h);
+  const merged = resolveSiteContent({ ...fileLayer, ...(cmsSite ? { sites: { [h]: cmsSite } } : {}) }, h);
+  return { ...base, sites: { ...(base.sites || {}), [h]: groupsOf(merged) } };
+}
+
 /* nội dung chung + lớp riêng của domain đang build (VITE_SITE_URL trong sites/<domain>/site.env) */
-export const cms = resolveSiteContent(Object.values(files)[0] || {}, siteHost(import.meta.env?.VITE_SITE_URL));
+export const cms = resolveSiteContent(withSiteFile(Object.values(files)[0] || {}, host, siteFile), host);
 
 const pick = (v, lang) => (v == null ? undefined : typeof v === 'string' ? (lang === 'vi' ? v : undefined) : v[lang] || undefined);
 
@@ -70,12 +89,25 @@ export const cmsLayout = {
   variants: cms.layout?.variants || {},
 };
 
-/** SEO 1 trang: { title, description, ogImage } — mọi trường đều tuỳ chọn */
+/** SEO 1 trang: { title, description, h1, ogImage } — mọi trường đều tuỳ chọn (h1: trang chủ đề, src/pages/Topic.jsx) */
 export function cmsSeo(path, lang) {
   const p = cms.seo?.[path];
   if (!p) return {};
   const byLang = p[lang] && typeof p[lang] === 'object' ? p[lang] : lang === 'vi' ? p : {};
-  return { title: byLang.title, description: byLang.description, ogImage: p.ogImage?.src };
+  return { title: byLang.title, description: byLang.description, h1: byLang.h1, ogImage: p.ogImage?.src };
+}
+
+/**
+ * Chữ theo đường dẫn cho dữ liệu ngoài site.js: texts["details.overview.title"] → applyTextOverrides(details.vi, 'details.', 'vi')
+ * đổi details.vi.overview.title (src/data/details.js). Không có khoá nào → trả lại đúng object gốc.
+ */
+export function applyTextOverrides(obj, prefix, lang) {
+  let out = obj;
+  for (const [key, v] of Object.entries(cms.texts || {})) {
+    const val = pick(v, lang);
+    if (key.startsWith(prefix) && val !== undefined) out = setPath(out, key.slice(prefix.length), val);
+  }
+  return out;
 }
 
 export const cmsHead = cms.head || {};

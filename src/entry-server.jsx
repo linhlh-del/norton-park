@@ -4,7 +4,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import { AppRoutes, routerFuture } from './App';
 
 export { headHtml } from './seo/head';
-export { routes, SITE_URL, SITE, sections, pages, hiddenPages, absUrl, langUrl, pageMeta } from './seo/site-meta';
+export { routes, indexedRoutes, SITE_URL, SITE, sections, pages, hiddenPages, absUrl, langUrl, pageMeta } from './seo/site-meta';
 export { faq } from './data/site';
 export { buildCmsSchema } from './cms/schema';
 

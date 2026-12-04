@@ -337,6 +337,14 @@ for (const [path, page] of Object.entries(pages)) {
   }
 }
 
+/* Domain vệ tinh dùng CHUNG tin tức với domain chính (cùng danh sách bài) → trang tin tức noindex, follow
+   và không vào sitemap để Google không coi là nội dung trùng. Bật bằng VITE_NEWS_NOINDEX=1 trong sites/<domain>/site.env;
+   bỏ dòng đó khi domain có tin tức riêng. */
+export const isNewsPath = (path) => path === '/tin-tuc' || path.startsWith('/tin-tuc/');
+if (import.meta.env?.VITE_NEWS_NOINDEX === '1') {
+  for (const [path, page] of Object.entries(pages)) if (isNewsPath(path)) page.noindex = true;
+}
+
 /* Trang không lập chỉ mục (noindex, không vào sitemap) nhưng vẫn prerender */
 export const hiddenPages = {
   '/cam-on': {
@@ -424,6 +432,8 @@ export function menuSubtitle(to, lang = 'vi') {
 }
 
 export const routes = Object.keys(pages);
+/** Route được lập chỉ mục (sitemap, llms.txt) — trừ trang noindex như tin tức ở domain vệ tinh */
+export const indexedRoutes = routes.filter((r) => !pages[r].noindex);
 export const absUrl = (path = '/') => SITE_URL + (path === '/' ? '/' : path.startsWith('/') ? path : '/' + path);
 
 /** URL tuyệt đối của một route (đường dẫn tiếng Việt) theo ngôn ngữ: ('/tin-tuc','en') → https://…/en/tin-tuc */

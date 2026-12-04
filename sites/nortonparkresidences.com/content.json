@@ -1,160 +1,217 @@
 {
-  "_comment": "Nội dung riêng nortonparkresidences.com — góc tiếp cận: giá bán, phương thức thanh toán, năng lực chủ đầu tư (người mua cân nhắc giá trị dài hạn). Chỉ dùng số liệu có trong repo, không thêm cam kết lợi nhuận. Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
+  "_comment": "Nội dung riêng nortonparkresidences.com — góc tiếp cận: căn hộ cao cấp chuẩn quốc tế, giọng văn premium, dễ tiếp cận khách nước ngoài (Gamuda Land thuộc Gamuda Berhad, Malaysia; chuẩn sống quốc tế; GQUAS). Có cả bản tiếng Anh ({ vi, en } và seo[path].en). Chỉ dùng dữ kiện có trong repo. Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js.",
   "texts": {
-    "hero.eyebrow": "Giá trị bền vững từ Gamuda Land",
-    "hero.title1": "Giá trị vững",
-    "hero.title2": "qua năm tháng",
-    "hero.h1": "Norton Park Residences – Căn hộ Gamuda Land trên Đại lộ Bình Dương, Phường Thuận Giao",
-    "design.eyebrow": "Kiến trúc nhận diện",
-    "design.title": "Biểu tượng trên đại lộ",
-    "design.seo": "Kiến trúc biểu tượng của Norton Park Residences",
-    "landscape.eyebrow": "Giá trị từ cảnh quan",
-    "landscape.title": "Mật độ thấp, mảng xanh lớn",
-    "landscape.seo": "Mật độ 20% và 2,5 ha cảnh quan tại Norton Park",
-    "spirit.eyebrow": "Giá trị sống",
-    "spirit.title": "Tiện ích tạo nên giá trị lâu dài cho căn hộ",
-    "spirit.seo": "Ba trạm sạc tiện ích ở Norton Park Residences",
-    "spirit.intro": "Mỗi căn hộ chỉ cách vài bước tới một “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí và hứng khởi — giá trị sống mà người mua tìm kiếm.",
-    "facts.eyebrow": "Dữ kiện dự án",
-    "facts.title": "Con số để cân nhắc",
-    "facts.seo": "Số liệu quy mô dự án Norton Park Residences",
-    "location.eyebrow": "Vị trí làm nên giá trị",
-    "location.title": "Giữa hệ sinh thái trưởng thành và động lực mới",
-    "location.seo": "Norton Park Residences: vị trí Đại lộ Bình Dương, Phường Thuận Giao",
-    "lifestyle.eyebrow": "Tiện ích trong dự án",
-    "lifestyle.title": "Tiện ích đồng bộ, đủ đầy",
-    "lifestyle.seo": "Tiện ích nội khu Norton Park Residences",
-    "blocks.eyebrow": "Lựa chọn phân khu",
-    "blocks.title": "Phân khu B đã có bảng giá, C sắp ra mắt",
-    "blocks.seo": "Phân khu B, C của Norton Park Residences",
-    "res.eyebrow": "Sản phẩm căn hộ",
-    "res.title": "Studio đến Duplex cho mọi nhu cầu sở hữu",
-    "res.seo": "Mặt bằng Norton Park Residences: Studio, 1PN đến 3PN",
-    "news.eyebrow": "Thị trường",
-    "news.title": "Norton Park trong bức tranh thị trường phía Bắc",
-    "news.seo": "Tin Norton Park Residences",
-    "form.title": "Nhận bảng giá",
-    "form.intro": "Để lại thông tin để nhận bảng giá, chính sách thanh toán và lịch tư vấn với chuyên viên dự án.",
-    "contact.title": "Kênh liên hệ dự án",
-    "dev.eyebrow": "Gamuda Land",
-    "dev.title": "Đầu tư phát triển",
-    "dev.seo": "Norton Park Residences – Gamuda Land",
-    "calc.eyebrow": "Tính giá căn",
-    "calc.title": "Tính trước giá căn hộ bạn nhắm tới",
-    "calc.seo": "Công cụ tính giá căn hộ Norton Park Residences",
-    "calc.intro": "Chọn loại căn và layout để xem diện tích, mặt bằng minh hoạ và giá dự kiến trước khi nhận báo giá.",
-    "faq.eyebrow": "Người mua thường hỏi",
-    "faq.title": "Hỏi đáp về giá và pháp lý Norton Park Residences",
-    "pc.eyebrow": "Công cụ tính giá căn",
-    "pc.h1a": "Bảng tính giá Norton Park Residences:",
-    "pc.h1b": "Dự trù ngân sách cho căn hộ",
-    "pc.intro": "Tra diện tích tim tường (GFA), thông thuỷ (NSA), mặt bằng và giá dự kiến 63 layout ba toà B1, B2, B3 — Phân khu B, đơn giá từ 66 triệu/m².",
-    "pc.tableTitle": "Giá tham khảo và diện tích — 9 loại hình Phân khu B, Norton Park Residences",
-    "pc.toolTitle": "Chọn căn hợp ngân sách của bạn",
-    "pc.toolIntro": "Chọn loại căn và layout để xem giá dự kiến, diện tích và mặt bằng minh hoạ.",
-    "pc.q.eyebrow": "Báo giá chi tiết",
-    "pc.q.title": "Nhận báo giá và chính sách",
-    "pc.q.intro": "Chuyên viên dự án sẽ gửi báo giá căn đã chọn, tình trạng căn và chính sách thanh toán hiện hành.",
-    "np.eyebrow": "Thị trường & dự án",
-    "np.title": "Tin thị trường và tiến độ Norton Park",
-    "np.intro": "Diễn biến thị trường căn hộ phía Bắc TP.HCM, tiến độ, pháp lý và chính sách bán hàng Norton Park.",
-    "np.ctaTitle": "Nhận báo giá",
-    "np.ctaBody": "Để lại thông tin để nhận bảng giá và chính sách thanh toán mới nhất.",
-    "details.overview.title": "Thông số chính dự án",
-    "details.overview.zonesTitle": "Hai phân khu sản phẩm",
-    "details.overview.designTitle": "Lợi thế quy hoạch",
-    "details.price.title": "Giá từ thấp nhất của mỗi loại căn",
-    "details.price.factorsTitle": "Yếu tố ảnh hưởng đến giá",
-    "details.policy.plansTitle": "Thanh toán và chiết khấu",
-    "details.policy.milestonesTitle": "Tiến độ đóng tiền theo mốc",
-    "details.policy.noteTitle": "Cần biết",
-    "details.developer.title": "Hồ sơ năng lực",
-    "details.developer.projectsTitle": "Danh mục dự án tại Việt Nam",
-    "details.developer.gquasTitle": "Cam kết chất lượng GQUAS",
-    "details.progress.timelineTitle": "Mốc HĐMB, bàn giao",
-    "details.progress.updateTitle": "Thi công thực tế tháng 11/2026",
-    "details.progress.legalTitle": "Hồ sơ pháp lý đã công khai"
+    "hero.eyebrow": { "vi": "Chuẩn sống quốc tế bởi Gamuda Land", "en": "International living by Gamuda Land" },
+    "hero.title1": { "vi": "Chuẩn quốc tế", "en": "Global standard" },
+    "hero.title2": { "vi": "giữa đại lộ", "en": "on the boulevard" },
+    "hero.h1": { "vi": "Norton Park Residences – Căn hộ chuẩn quốc tế của Gamuda Land, Đại lộ Bình Dương, Thuận Giao", "en": "Norton Park Residences – International-standard apartments by Gamuda Land, Binh Duong Boulevard, HCMC" },
+    "design.eyebrow": { "vi": "Ngôn ngữ kiến trúc", "en": "Architectural language" },
+    "design.title": { "vi": "Đường cong của hoa dầu", "en": "The curve of a blossom" },
+    "design.seo": { "vi": "Kiến trúc Norton Park Residences theo cảm hứng hoa dầu", "en": "Norton Park Residences: architecture shaped by blossoms" },
+    "landscape.eyebrow": { "vi": "Cảnh quan Belt Collins", "en": "Landscape by Belt Collins" },
+    "landscape.title": { "vi": "Khu rừng được thiết kế tinh tế", "en": "A forest designed with finesse" },
+    "landscape.seo": { "vi": "Cảnh quan rừng Miyawaki 2,5 ha – Norton Park Residences", "en": "A 2.5-hectare Miyawaki forest at Norton Park Residences" },
+    "spirit.eyebrow": { "vi": "Triết lý Gamuda", "en": "The Gamuda philosophy" },
+    "spirit.title": { "vi": "Sống tinh tế theo chuẩn mực của Gamuda Land", "en": "Refined living, the Gamuda Land way" },
+    "spirit.seo": { "vi": "Ba trạm sạc tiện ích chuẩn quốc tế ở Norton Park", "en": "Three amenity stations at Norton Park Residences" },
+    "spirit.intro": { "vi": "Theo triết lý của Gamuda Land, mỗi căn hộ chỉ cách vài bước tới một “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí và cảm hứng sống tinh tế.", "en": "In Gamuda Land’s philosophy, every residence is a few steps from a “recharging station”: energy for the body, focus for the mind and a refined sense of inspiration." },
+    "facts.eyebrow": { "vi": "Quy mô tổng thể", "en": "Master plan scale" },
+    "facts.title": { "vi": "Những con số tiêu biểu", "en": "Defining figures" },
+    "facts.seo": { "vi": "Norton Park Residences: quy mô và số liệu tổng thể", "en": "Norton Park Residences in numbers" },
+    "location.eyebrow": { "vi": "Địa chỉ của giới chuyên gia", "en": "An address for professionals" },
+    "location.title": { "vi": "Kề VSIP 1, đối diện Sân Golf Sông Bé", "en": "Near VSIP 1, facing Song Be Golf Course" },
+    "location.seo": { "vi": "Norton Park Residences tại Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM", "en": "Norton Park Residences on Binh Duong Boulevard, Thuan Giao, HCMC" },
+    "lifestyle.eyebrow": { "vi": "Tiện ích tinh tuyển", "en": "Curated amenities" },
+    "lifestyle.title": { "vi": "Tiện nghi chuẩn mực quốc tế", "en": "Amenities to an international standard" },
+    "lifestyle.seo": { "vi": "Tiện ích tinh tuyển Norton Park Residences", "en": "Norton Park Residences amenities" },
+    "blocks.eyebrow": { "vi": "Hai phân khu rừng", "en": "Two forest zones" },
+    "blocks.title": { "vi": "Phân khu Pulse Forest và Cloud Forest", "en": "Pulse Forest and Cloud Forest zones" },
+    "blocks.seo": { "vi": "Phân khu B, C của Norton Park Residences", "en": "Norton Park Residences zones B and C" },
+    "res.eyebrow": { "vi": "Bộ sưu tập căn hộ", "en": "The collections" },
+    "res.title": { "vi": "Chuẩn sống toàn cầu và đặc tuyển", "en": "Global and signature collections" },
+    "res.seo": { "vi": "Norton Park Residences: mặt bằng Studio đến Duplex", "en": "Norton Park Residences floor plans: Studio to Duplex" },
+    "news.eyebrow": { "vi": "Báo chí", "en": "Press" },
+    "news.title": { "vi": "Norton Park Residences trên báo chí và thị trường", "en": "Norton Park Residences in the press" },
+    "news.seo": { "vi": "Tin Norton Park Residences", "en": "Norton Park Residences news" },
+    "form.title": { "vi": "Hẹn tư vấn riêng", "en": "Private consultation" },
+    "form.intro": { "vi": "Để lại thông tin để nhận tài liệu dự án và hẹn buổi tư vấn riêng cùng chuyên viên.", "en": "Leave your details to receive the project brochure and book a private consultation with our advisors." },
+    "contact.title": { "vi": "Liên hệ dự án", "en": "Contact the project" },
+    "dev.eyebrow": { "vi": "Từ Malaysia", "en": "From Malaysia" },
+    "dev.title": { "vi": "Kiến tạo bởi", "en": "Created by" },
+    "dev.seo": { "vi": "Norton Park Residences bởi Gamuda Land", "en": "Norton Park Residences by Gamuda Land" },
+    "calc.eyebrow": { "vi": "Ước tính giá", "en": "Price estimate" },
+    "calc.title": { "vi": "Ước tính giá căn hộ bạn quan tâm", "en": "Estimate the residence you have in mind" },
+    "calc.seo": { "vi": "Ước tính giá căn hộ Norton Park Residences", "en": "Norton Park Residences price estimator" },
+    "calc.intro": { "vi": "Chọn loại căn và layout để xem diện tích, mặt bằng minh hoạ và giá dự kiến trước buổi tư vấn riêng.", "en": "Choose a home type and layout to review areas, the illustrative floor plan and estimated price before your consultation." },
+    "faq.eyebrow": { "vi": "Thông tin cần biết", "en": "Key information" },
+    "faq.title": { "vi": "Hỏi đáp Norton Park Residences của Gamuda Land", "en": "Norton Park Residences by Gamuda Land: FAQ" },
+    "pc.eyebrow": { "vi": "Giá căn hộ chuẩn quốc tế", "en": "Residence price estimator" },
+    "pc.h1a": { "vi": "Bảng giá dự kiến Norton Park Residences:", "en": "Norton Park Residences price estimator:" },
+    "pc.h1b": { "vi": "Chọn căn hộ chuẩn sống quốc tế", "en": "Choose an international-standard home" },
+    "pc.intro": { "vi": "Diện tích tim tường (GFA), thông thuỷ (NSA), mặt bằng và giá dự kiến của 63 layout tại ba toà B1, B2, B3 — Phân khu B, theo bảng giá 11/2026.", "en": "Gross floor area (GFA), net saleable area (NSA), floor plans and estimated prices for 63 layouts in towers B1, B2 and B3 — Zone B, per the 11/2026 list." },
+    "pc.tableTitle": { "vi": "Bộ sưu tập toàn cầu và đặc tuyển: diện tích, giá tham khảo 9 loại hình", "en": "Global and signature collections: areas and indicative prices" },
+    "pc.toolTitle": { "vi": "Chọn căn hộ trong bộ sưu tập", "en": "Select a home from the collection" },
+    "pc.toolIntro": { "vi": "Chọn từng loại căn và layout, xem ngay mặt bằng, diện tích và giá dự kiến.", "en": "Select a home type and layout to view the floor plan, areas and estimated price." },
+    "pc.q.eyebrow": { "vi": "Báo giá riêng cho bạn", "en": "Private quotation" },
+    "pc.q.title": { "vi": "Nhận báo giá và tư vấn riêng", "en": "Request a private quotation" },
+    "pc.q.intro": { "vi": "Chuyên viên dự án sẽ liên hệ, gửi báo giá căn đã chọn, tình trạng căn và chính sách bán hàng hiện hành.", "en": "A project advisor will contact you with the quotation, unit availability and the sales policy currently in effect." },
+    "np.eyebrow": { "vi": "Báo chí & dự án", "en": "Press & project" },
+    "np.title": { "vi": "Norton Park qua góc nhìn báo chí", "en": "Norton Park in the press" },
+    "np.intro": { "vi": "Tin dự án, tiến độ, pháp lý và những bài viết về Gamuda Land, hạ tầng phía Bắc TP.HCM cùng thị trường căn hộ.", "en": "Project news, progress and legal updates, with coverage of Gamuda Land, northern HCMC infrastructure and the market." },
+    "np.ctaTitle": { "vi": "Đặt lịch tư vấn", "en": "Book a consultation" },
+    "np.ctaBody": { "vi": "Để lại thông tin để nhận tài liệu và hẹn lịch tư vấn riêng.", "en": "Leave your details for the brochure and a private consultation." },
+    "details.overview.title": { "vi": "Tổng thể của dự án", "en": "The master plan" },
+    "details.overview.zonesTitle": { "vi": "Pulse và Cloud Forest", "en": "Pulse and Cloud Forest" },
+    "details.overview.designTitle": { "vi": "Quy hoạch tinh tuyển", "en": "Planning signatures" },
+    "details.price.title": { "vi": "Giá khởi điểm theo loại căn hộ", "en": "Starting prices by home type" },
+    "details.price.factorsTitle": { "vi": "Các yếu tố tạo nên giá căn", "en": "What shapes each price" },
+    "details.policy.plansTitle": { "vi": "Phương thức thanh toán", "en": "Payment options" },
+    "details.policy.milestonesTitle": { "vi": "Mốc thanh toán theo hợp đồng", "en": "Contract payment milestones" },
+    "details.policy.noteTitle": { "vi": "Cần biết", "en": "Please note" },
+    "details.developer.title": { "vi": "Nhà phát triển", "en": "The developer" },
+    "details.developer.projectsTitle": { "vi": "Dự án Gamuda Land tại Việt Nam", "en": "Gamuda Land projects in Vietnam" },
+    "details.developer.gquasTitle": { "vi": "Tiêu chuẩn chất lượng GQUAS", "en": "GQUAS quality standard" },
+    "details.progress.timelineTitle": { "vi": "Lộ trình phát triển", "en": "Development roadmap" },
+    "details.progress.updateTitle": { "vi": "Tiến độ thực tế tháng 11/2026", "en": "Construction update, November 2026" },
+    "details.progress.legalTitle": { "vi": "Hồ sơ pháp lý công khai", "en": "Public legal documents" }
   },
   "seo": {
     "/": {
       "vi": {
-        "title": "Norton Park Residences — Giá, thanh toán căn hộ Bình Dương",
-        "description": "Norton Park Residences của Gamuda Land tại Đại lộ Bình Dương, P. Thuận Giao: bảng giá từ 66 triệu/m², 5 phương thức thanh toán, bàn giao dự kiến Q3/2029."
+        "title": "Norton Park Residences — Căn hộ chuẩn quốc tế tại Bình Dương",
+        "description": "Norton Park Residences của Gamuda Land (Malaysia): căn hộ chuẩn sống quốc tế tại Đại lộ Bình Dương, P. Thuận Giao, gần VSIP 1, quy mô 7,9 ha, mật độ 20%."
+      },
+      "en": {
+        "title": "Norton Park Residences — International living in Binh Duong",
+        "description": "Norton Park Residences by Gamuda Land (Malaysia): international-standard homes on Binh Duong Boulevard, Thuan Giao, HCMC, near VSIP 1; 7.9 ha, 20% density."
       }
     },
     "/vi-tri": {
       "vi": {
-        "title": "Vị trí Norton Park Residences — Mặt tiền Đại lộ Bình Dương",
-        "description": "Norton Park Residences, Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: liền kề AEON Mall Thuận Giao, gần KCN VSIP 1 — vị trí tạo giá trị dài hạn.",
-        "h1": "Vị trí Norton Park Residences — mặt tiền Đại lộ Bình Dương, Phường Thuận Giao"
+        "title": "Vị trí Norton Park Residences — Gần VSIP 1, AEON Thuận Giao",
+        "description": "Norton Park Residences, Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: gần KCN VSIP 1, liền kề AEON Mall Thuận Giao, đối diện Sân Golf Sông Bé.",
+        "h1": "Vị trí Norton Park Residences — địa chỉ quốc tế trên Đại lộ Bình Dương"
+      },
+      "en": {
+        "title": "Norton Park Residences location — Near VSIP 1 and AEON",
+        "description": "Norton Park Residences, 5 Binh Duong Boulevard, Thuan Giao Ward, HCMC: near VSIP 1 Industrial Park, next to AEON Mall Thuan Giao, facing Song Be Golf Course.",
+        "h1": "Norton Park Residences location — an international address on Binh Duong Boulevard"
       }
     },
     "/tien-ich": {
       "vi": {
-        "title": "Tiện ích Norton Park Residences — Hồ bơi, Work Hub, Podium",
-        "description": "Tiện ích nội khu Norton Park Residences: hồ bơi trung tâm, Work Hub, quảng trường BBQ, dãy Podium Shop và 2,5 ha cảnh quan rừng Miyawaki. Đặt lịch xem nhà mẫu.",
-        "h1": "Tiện ích nội khu Norton Park Residences"
+        "title": "Tiện ích Norton Park Residences — Chuẩn sống quốc tế",
+        "description": "Tiện ích tinh tuyển tại Norton Park Residences: hồ bơi trung tâm, Work Hub, sân tập golf, quảng trường BBQ, Podium Shop giữa 2,5 ha cảnh quan Miyawaki.",
+        "h1": "Tiện ích tinh tuyển Norton Park Residences"
+      },
+      "en": {
+        "title": "Norton Park Residences amenities — Curated living",
+        "description": "Curated amenities at Norton Park Residences: central pool, Work Hub, golf practice area, BBQ plaza and Podium Shops within 2.5 ha of Miyawaki landscape.",
+        "h1": "Curated amenities at Norton Park Residences"
       }
     },
     "/mat-bang": {
       "vi": {
-        "title": "Mặt bằng Norton Park Residences — Diện tích GFA, NSA",
-        "description": "Mặt bằng Norton Park Residences Phân khu B: diện tích GFA, NSA của Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn và Shophouse. Nhận mặt bằng chi tiết.",
-        "h1": "Mặt bằng và diện tích căn hộ Norton Park Residences"
+        "title": "Mặt bằng Norton Park Residences — Bộ sưu tập căn hộ",
+        "description": "Mặt bằng Norton Park Residences Phân khu B: bộ sưu tập toàn cầu (Studio đến 3PN) và đặc tuyển (Duplex, căn sân vườn, Shophouse), kèm GFA, NSA từng căn.",
+        "h1": "Mặt bằng bộ sưu tập căn hộ Norton Park Residences"
+      },
+      "en": {
+        "title": "Norton Park Residences floor plans — The collections",
+        "description": "Norton Park Residences Zone B floor plans: the Global collection (Studio to 3BR) and Signature collection (Duplex, garden homes, Shophouses), with GFA and NSA.",
+        "h1": "Norton Park Residences floor plans — the collections"
       }
     },
     "/tong-quan": {
       "vi": {
-        "title": "Norton Park Residences — Thông tin dự án Gamuda Land",
-        "description": "Thông tin Norton Park Residences: 7,9 ha, 6 toà tháp 19 tầng, 1.286 sản phẩm, mật độ xây dựng 20%, sở hữu lâu dài, ký HĐMB 12/2026, bàn giao dự kiến Q3/2029.",
-        "h1": "Thông tin dự án Norton Park Residences — Gamuda Land"
+        "title": "Norton Park Residences — Dự án Gamuda Land Malaysia",
+        "description": "Norton Park Residences: dự án 7,9 ha của Gamuda Land (Malaysia), 6 toà tháp 19 tầng, 1.286 sản phẩm, mật độ xây dựng 20%, sở hữu lâu dài, bàn giao Q3/2029.",
+        "h1": "Norton Park Residences — tổng quan dự án Gamuda Land"
+      },
+      "en": {
+        "title": "Norton Park Residences — A Gamuda Land Malaysia project",
+        "description": "Norton Park Residences: a 7.9 ha Gamuda Land (Malaysia) project with six 19-storey towers, 1,286 units, 20% building density and handover expected in Q3/2029.",
+        "h1": "Norton Park Residences — Gamuda Land project overview"
       }
     },
     "/gia-ban": {
       "vi": {
-        "title": "Bảng giá Norton Park Residences — Từ 66 triệu/m²",
-        "description": "Bảng giá Norton Park Residences 11/2026: đơn giá từ 66 triệu/m²; Studio từ khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. So sánh giá và nhận báo giá.",
-        "h1": "Bảng giá Norton Park Residences — giá tham khảo tháng 11/2026"
+        "title": "Giá Norton Park Residences — Từ 66 triệu/m² (11/2026)",
+        "description": "Giá tham khảo Norton Park Residences tháng 11/2026: từ 66 triệu/m²; Studio khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. Xem chi tiết, nhận báo giá riêng.",
+        "h1": "Giá căn hộ Norton Park Residences — tham khảo tháng 11/2026"
+      },
+      "en": {
+        "title": "Norton Park Residences prices — From VND 66m/m² (11/2026)",
+        "description": "Norton Park Residences reference prices, November 2026: from VND 66 million/m²; Studios about VND 2.78 bn, 2BR from 4.38 bn, 3BR from 6.29 bn. Request a quote.",
+        "h1": "Norton Park Residences prices — reference list, November 2026"
       }
     },
     "/chinh-sach-ban-hang": {
       "vi": {
-        "title": "Thanh toán Norton Park Residences — Chiết khấu đến 10%",
-        "description": "Norton Park Residences có 5 phương thức thanh toán, chiết khấu từ 1% đến 10%, phương án vay ngân hàng hỗ trợ lãi suất; HĐMB 12/2026, bàn giao 09/2029.",
-        "h1": "Phương thức thanh toán và chiết khấu Norton Park Residences"
+        "title": "Norton Park Residences — 5 phương thức thanh toán linh hoạt",
+        "description": "Chính sách Norton Park Residences: 5 phương thức thanh toán, chiết khấu 1% đến 10%, phương án vay ngân hàng hỗ trợ lãi suất; ký HĐMB 12/2026, bàn giao 09/2029.",
+        "h1": "Chính sách thanh toán căn hộ Norton Park Residences"
+      },
+      "en": {
+        "title": "Norton Park Residences — Flexible payment, up to 10% off",
+        "description": "Norton Park Residences sales policy: five payment plans, discounts from 1% to 10%, a bank-loan option with interest support; SPA in 12/2026, handover 09/2029.",
+        "h1": "Norton Park Residences payment plans and sales policy"
       }
     },
     "/chu-dau-tu": {
       "vi": {
-        "title": "Gamuda Land — Năng lực chủ đầu tư Norton Park",
-        "description": "Năng lực Gamuda Land, chủ đầu tư Norton Park Residences: thuộc Gamuda Berhad (Malaysia), có mặt tại Việt Nam từ 2007, 11 dự án như Gamuda City, Celadon City.",
-        "h1": "Năng lực chủ đầu tư Gamuda Land"
+        "title": "Gamuda Land Malaysia — Nhà phát triển Norton Park",
+        "description": "Gamuda Land, thuộc Gamuda Berhad (Malaysia, thành lập 1976), phát triển đô thị tại Malaysia, Singapore, Việt Nam, Anh, Úc; tại Việt Nam có 11 dự án.",
+        "h1": "Nhà phát triển Norton Park: Gamuda Land"
+      },
+      "en": {
+        "title": "Gamuda Land Malaysia — Developer of Norton Park Residences",
+        "description": "Gamuda Land, part of Gamuda Berhad (Malaysia, founded 1976), develops townships in Malaysia, Singapore, Vietnam, the UK and Australia; 11 projects in Vietnam.",
+        "h1": "The developer of Norton Park: Gamuda Land"
       }
     },
     "/tien-do": {
       "vi": {
-        "title": "Tiến độ, pháp lý Norton Park Residences — Bàn giao Q3/2029",
-        "description": "Norton Park Residences 11/2026: thi công cọc, tường vây, tầng hầm Phân khu B; dự kiến ký HĐMB 12/2026, bàn giao Q3/2029. Xem hồ sơ pháp lý đã công bố.",
-        "h1": "Tiến độ và pháp lý dự án Norton Park Residences"
+        "title": "Norton Park Residences — Tiến độ thi công và pháp lý",
+        "description": "Norton Park Residences tháng 11/2026: đang thi công cọc, tường vây, tầng hầm Phân khu B; dự kiến ký HĐMB 12/2026, bàn giao Q3/2029. Xem pháp lý đã công bố.",
+        "h1": "Tiến độ thi công, pháp lý Norton Park Residences"
+      },
+      "en": {
+        "title": "Norton Park Residences — Construction and legal status",
+        "description": "Norton Park Residences, November 2026: piling, diaphragm wall and Zone B basement under way; SPA signing expected 12/2026, handover Q3/2029. See legal documents.",
+        "h1": "Norton Park Residences: construction progress and legal status"
       }
     },
     "/hoi-dap": {
       "vi": {
-        "title": "Hỏi đáp Norton Park Residences — Giá, thanh toán, sở hữu",
-        "description": "Hỏi đáp Norton Park Residences: giá bán, 5 phương thức thanh toán, chiết khấu, vay ngân hàng, sở hữu lâu dài, pháp lý, tiến độ bàn giao, vị trí và nhà mẫu.",
-        "h1": "Hỏi đáp mua căn hộ Norton Park Residences"
+        "title": "Norton Park Residences — Hỏi đáp cho người mua căn hộ",
+        "description": "Hỏi đáp Norton Park Residences: vị trí, chủ đầu tư Gamuda Land, loại căn, giá bán, 5 phương thức thanh toán, sở hữu lâu dài, tiêu chuẩn bàn giao, nhà mẫu.",
+        "h1": "Người mua hỏi về Norton Park Residences"
+      },
+      "en": {
+        "title": "Norton Park Residences — Questions from home buyers",
+        "description": "Norton Park Residences FAQ: location, developer Gamuda Land, home types, prices, five payment plans, long-term ownership, handover standard and the show apartment.",
+        "h1": "Norton Park Residences buyer questions"
       }
     },
     "/bang-tinh-gia": {
       "vi": {
-        "title": "Tính giá Norton Park Residences — Giá dự kiến 63 layout",
-        "description": "Công cụ tính giá dự kiến Norton Park Residences theo loại căn và layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức."
+        "title": "Norton Park Residences — Bảng giá dự kiến 63 layout",
+        "description": "Bảng giá dự kiến Norton Park Residences theo loại căn, layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Đăng ký nhận báo giá riêng."
+      },
+      "en": {
+        "title": "Norton Park Residences — Estimated prices for 63 layouts",
+        "description": "Estimated Norton Park Residences prices by home type and layout: GFA/NSA areas, illustrative floor plans, from VND 66 million/m². Request a private quotation."
       }
     },
     "/tin-tuc": {
       "vi": {
-        "title": "Tin Norton Park Residences — Thị trường, giá, tiến độ",
-        "description": "Tin Norton Park Residences: diễn biến thị trường căn hộ phía Bắc TP.HCM, chính sách bán hàng, tiến độ xây dựng, pháp lý và hạ tầng khu vực Thuận Giao."
+        "title": "Norton Park Residences — Tin dự án và báo chí",
+        "description": "Tin Norton Park Residences: báo chí về Gamuda Land, tiến độ xây dựng, pháp lý, hạ tầng phía Bắc TP.HCM và diễn biến thị trường căn hộ khu vực Thuận Giao."
+      },
+      "en": {
+        "title": "Norton Park Residences — Project news and press",
+        "description": "Norton Park Residences news: press coverage of Gamuda Land, construction progress, legal updates, northern HCMC infrastructure and the Thuan Giao market."
       }
     }
   }

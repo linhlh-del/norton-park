@@ -1,10 +1,10 @@
 {
-  "_comment": "Nội dung riêng nortonpark-binhduong.vn — góc tiếp cận: vị trí & kết nối Bình Dương (người làm việc quanh VSIP 1, Thuận Giao). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
+  "_comment": "Nội dung riêng nortonpark-binhduong.vn — góc tiếp cận: định vị vị trí địa lý tại Bình Dương (Đại lộ Bình Dương/QL13, Thuận Giao, kết nối VSIP 1 – AEON – TP.HCM, tiện ích khu vực). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
   "texts": {
-    "hero.eyebrow": "Tâm điểm kết nối của Thuận Giao",
-    "hero.title1": "Sống giữa nhịp",
+    "hero.eyebrow": "Tâm điểm kết nối trên Quốc lộ 13",
+    "hero.title1": "Đón nhịp sống",
     "hero.title2": "Bình Dương",
-    "hero.h1": "Căn hộ Norton Park Bình Dương – Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM",
+    "hero.h1": "Căn hộ Norton Park Bình Dương – Số 5 Đại lộ Bình Dương (QL13), Phường Thuận Giao, TP.HCM",
     "design.eyebrow": "Dáng hình trên đại lộ",
     "design.title": "Hoa dầu giữa phố thị",
     "design.seo": "Kiến trúc Norton Park Bình Dương: dáng tháp cánh hoa dầu",
@@ -16,16 +16,16 @@
     "spirit.seo": "Ba trạm sạc tiện ích Norton Park Bình Dương",
     "spirit.intro": "Sau giờ làm ở VSIP 1 hay quanh Thuận Giao, chỉ vài bước từ căn hộ là tới “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí, hứng khởi mỗi ngày.",
     "facts.eyebrow": "Số liệu dự án",
-    "facts.title": "Quy mô và con số",
+    "facts.title": "Quy mô bên đại lộ",
     "facts.seo": "Quy mô dự án Norton Park Bình Dương qua các con số",
     "location.eyebrow": "Kết nối Bình Dương – TP.HCM",
-    "location.title": "Liền kề AEON Mall Thuận Giao, gần VSIP 1",
-    "location.seo": "Vị trí Norton Park Bình Dương: AEON Mall Thuận Giao, KCN VSIP 1",
+    "location.title": "Mặt tiền Quốc lộ 13, kề AEON Mall Thuận Giao",
+    "location.seo": "Vị trí Norton Park Bình Dương: QL13, AEON Mall Thuận Giao, KCN VSIP 1",
     "lifestyle.eyebrow": "Tiện ích sau giờ làm",
     "lifestyle.title": "Nạp lại năng lượng sau giờ làm",
     "lifestyle.seo": "Tiện ích nội khu Norton Park Bình Dương",
     "blocks.eyebrow": "Hai phân khu B và C",
-    "blocks.title": "Phân khu B sát AEON, phân khu C sắp ra mắt",
+    "blocks.title": "Hai phân khu trên trục Đại lộ Bình Dương",
     "blocks.seo": "Phân khu B, C của Norton Park tại Thuận Giao",
     "res.eyebrow": "Căn hộ Thuận Giao",
     "res.title": "Căn hộ tiện đi làm, gần trung tâm mua sắm",
@@ -37,9 +37,9 @@
     "form.intro": "Để lại thông tin để nhận tài liệu dự án và lịch hẹn tham quan Norton Park tại Thuận Giao.",
     "contact.title": "Liên hệ Norton Park",
     "dev.eyebrow": "Chủ dự án",
-    "dev.title": "Kiến tạo bởi",
+    "dev.title": "Phát triển dự án",
     "dev.seo": "Gamuda Land – chủ đầu tư Norton Park",
-    "calc.eyebrow": "Giá dự kiến",
+    "calc.eyebrow": "Giá theo căn",
     "calc.title": "Tính giá căn hộ gần nơi làm việc",
     "calc.seo": "Bảng tính giá căn hộ Norton Park Bình Dương",
     "calc.intro": "Chọn loại căn, layout để xem nhanh mặt bằng, diện tích và giá dự kiến căn hộ tại Thuận Giao.",
@@ -78,14 +78,14 @@
   "seo": {
     "/": {
       "vi": {
-        "title": "Căn hộ Norton Park Bình Dương — Kết nối Đại lộ Bình Dương",
-        "description": "Norton Park Bình Dương của Gamuda Land tại Số 5 Đại lộ Bình Dương, P. Thuận Giao: liền kề AEON Mall Thuận Giao, gần VSIP 1, quy mô 7,9 ha, mật độ xây dựng 20%."
+        "title": "Norton Park Bình Dương — Căn hộ mặt tiền Đại lộ Bình Dương",
+        "description": "Norton Park Bình Dương của Gamuda Land tại Số 5 Đại lộ Bình Dương (QL13), P. Thuận Giao: kề AEON Mall Thuận Giao, gần VSIP 1, quy mô 7,9 ha, mật độ 20%."
       }
     },
     "/vi-tri": {
       "vi": {
         "title": "Vị trí Norton Park Bình Dương — Kề AEON Mall Thuận Giao",
-        "description": "Norton Park Bình Dương ở Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: kề AEON Mall Thuận Giao, gần KCN VSIP 1. Xem bản đồ kết nối vùng và đặt lịch.",
+        "description": "Norton Park Bình Dương ở Số 5 Đại lộ Bình Dương (QL13), Phường Thuận Giao, TP.HCM: kề AEON Mall Thuận Giao, gần KCN VSIP 1, đối diện Sân Golf Sông Bé.",
         "h1": "Norton Park Bình Dương nằm ở đâu? Số 5 Đại lộ Bình Dương, Thuận Giao"
       }
     },

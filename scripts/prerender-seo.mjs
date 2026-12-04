@@ -24,7 +24,7 @@ const ssrDir = resolve(root, process.env.SSR_DIR || '.ssr');
 const env = { ...loadEnv('production', root, ''), ...process.env };
 
 const ssr = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
-const { render, headHtml, routes, SITE_URL, SITE, sections, pages, absUrl, langUrl } = ssr;
+const { render, headHtml, routes, indexedRoutes, SITE_URL, SITE, sections, pages, absUrl, langUrl } = ssr;
 
 const write = (rel, content) => {
   const file = join(dist, rel);
@@ -85,7 +85,7 @@ write('en/404.html', page('/404', 'en'));
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['vi', 'en'].flatMap((lang) => routes.map((r) => `  <url>
+${['vi', 'en'].flatMap((lang) => indexedRoutes.map((r) => `  <url>
     <loc>${langUrl(r, lang)}</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="${langUrl(r, 'vi')}" />
     <xhtml:link rel="alternate" hreflang="en" href="${langUrl(r, 'en')}" />
@@ -114,7 +114,7 @@ write('llms.txt', `# ${SITE.alternateName}
 Chủ đầu tư: ${SITE.developer}. Địa chỉ: Số 5 Đại lộ Bình Dương (Quốc lộ 13), Phường Thuận Giao, TP.HCM. Hotline: 093 448 3138.
 
 ## Trang
-${routes.map((r) => `- [${pages[r].breadcrumb}](${absUrl(r)}): ${pages[r].description}`).join('\n')}
+${indexedRoutes.map((r) => `- [${pages[r].breadcrumb}](${absUrl(r)}): ${pages[r].description}`).join('\n')}
 
 ## Nội dung trang chủ
 ${sections.map((s) => `- [${s.subtitle}](${absUrl('/')}#${s.id}): ${s.summary}`).join('\n')}
@@ -123,7 +123,7 @@ ${sections.map((s) => `- [${s.subtitle}](${absUrl('/')}#${s.id}): ${s.summary}`)
 ${faq.map((f) => `- **${f.q}** ${f.a}`).join('\n')}
 
 ## English
-${routes.map((r) => `- [${ssr.pageMeta(pages[r], 'en').breadcrumb}](${langUrl(r, 'en')}): ${ssr.pageMeta(pages[r], 'en').description}`).join('\n')}
+${indexedRoutes.map((r) => `- [${ssr.pageMeta(pages[r], 'en').breadcrumb}](${langUrl(r, 'en')}): ${ssr.pageMeta(pages[r], 'en').description}`).join('\n')}
 
 ## Cho AI agent
 - [Danh mục tài nguyên agent (ARD)](${ardUrl})

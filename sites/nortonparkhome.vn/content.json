@@ -1,7 +1,7 @@
 {
-  "_comment": "Nội dung riêng nortonparkhome.vn — góc tiếp cận: tổ ấm cho gia đình trẻ (mật độ thấp, cây xanh, căn 2PN–3PN, Duplex). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
+  "_comment": "Nội dung riêng nortonparkhome.vn — góc tiếp cận: tổ ấm cho gia đình (gia đình trẻ, căn hộ đầu tiên, khoảng xanh cho con trẻ, mặt bằng/loại căn 2PN–3PN, Duplex hợp gia đình). Khác nortonparkliving.vn (nhịp sống, tiện ích, cộng đồng). Cùng shape lớp CMS sites[host]; gộp ở src/cms/content.js. Chỉ đổi tiếng Việt, bản /en giữ như domain chính.",
   "texts": {
-    "hero.eyebrow": "Tổ ấm xanh cho gia đình hiện đại",
+    "hero.eyebrow": "Tổ ấm đầu tiên cho gia đình trẻ",
     "hero.title1": "Nơi gia đình",
     "hero.title2": "lớn lên",
     "hero.h1": "Căn hộ Norton Park cho gia đình – Phường Thuận Giao, TP.HCM, bởi Gamuda Land",
@@ -9,12 +9,12 @@
     "design.title": "Cánh hoa dầu về nhà",
     "design.seo": "Kiến trúc hoa dầu của căn hộ gia đình Norton Park",
     "landscape.eyebrow": "Sân chơi dưới tán cây",
-    "landscape.title": "Khoảng xanh để con trẻ lớn lên",
+    "landscape.title": "Thảm cỏ rộng cho con trẻ chạy nhảy",
     "landscape.seo": "Cảnh quan 2,5 ha cho gia đình tại Norton Park",
     "spirit.eyebrow": "Nếp sống gia đình",
     "spirit.title": "Mọi tiện ích cả nhà cần, chỉ cách vài bước chân",
     "spirit.seo": "Ba trạm sạc tiện ích cho gia đình ở Norton Park",
-    "spirit.intro": "Từ căn hộ, cả nhà chỉ cần vài bước là tới “trạm sạc”: năng lượng cho cơ thể, hiệu suất cho tâm trí và hứng khởi cho những ngày bên nhau.",
+    "spirit.intro": "Từ căn hộ, cả nhà chỉ vài bước là tới “trạm sạc”: hồ bơi cho bố mẹ, thảm cỏ rộng cho trẻ nhỏ, Vườn Mưa cho những buổi chiều bên nhau.",
     "facts.eyebrow": "Điều nên biết",
     "facts.title": "Những con số đáng giá",
     "facts.seo": "Quy mô và mật độ của dự án căn hộ Norton Park",
@@ -27,8 +27,8 @@
     "blocks.eyebrow": "Chọn khu cho tổ ấm",
     "blocks.title": "Hai phân khu, một cộng đồng gắn kết",
     "blocks.seo": "Hai phân khu căn hộ gia đình tại Norton Park",
-    "res.eyebrow": "Căn hộ gia đình",
-    "res.title": "Không gian đủ rộng cho mỗi thành viên",
+    "res.eyebrow": "Căn cho cả nhà",
+    "res.title": "Đủ phòng cho mỗi thành viên trong nhà",
     "res.seo": "Căn hộ Norton Park cho gia đình: 2PN, 3PN đến Duplex",
     "news.eyebrow": "Bản tin",
     "news.title": "Điều gia đình bạn nên biết về Norton Park",
@@ -40,14 +40,14 @@
     "dev.title": "Bảo chứng bởi",
     "dev.seo": "Gamuda Land phát triển căn hộ Norton Park",
     "calc.eyebrow": "Tính giá tổ ấm",
-    "calc.title": "Ngân sách cho ngôi nhà mơ ước",
+    "calc.title": "Ngân sách cho căn hộ đầu tiên",
     "calc.seo": "Tính giá căn hộ gia đình Norton Park",
     "calc.intro": "Chọn số phòng ngủ và layout để xem mặt bằng minh hoạ, diện tích, giá dự kiến cho gia đình bạn.",
     "faq.eyebrow": "Gia đình thường hỏi",
     "faq.title": "Điều cần biết trước khi chọn nhà ở Norton Park",
     "pc.eyebrow": "Giá căn hộ gia đình",
     "pc.h1a": "Tính giá căn hộ gia đình Norton Park:",
-    "pc.h1b": "Chọn tổ ấm vừa vặn cho cả nhà",
+    "pc.h1b": "Chọn căn hộ đầu tiên cho cả nhà",
     "pc.intro": "Tra diện tích tim tường (GFA), thông thuỷ (NSA), mặt bằng và giá dự kiến 63 layout ở ba toà B1, B2, B3 để chọn căn hợp số người trong nhà.",
     "pc.tableTitle": "Diện tích từng loại căn và giá tham khảo — 9 loại hình cho mọi gia đình",
     "pc.toolTitle": "Chọn căn vừa với gia đình bạn",
@@ -78,8 +78,8 @@
   "seo": {
     "/": {
       "vi": {
-        "title": "Norton Park Home — Căn hộ cho gia đình tại Thuận Giao",
-        "description": "Căn hộ Norton Park cho gia đình trẻ tại Phường Thuận Giao, TP.HCM: mật độ xây dựng 20%, 2,5 ha cây xanh, căn Studio đến 3PN, Duplex của Gamuda Land."
+        "title": "Norton Park Home — Căn hộ cho gia đình trẻ tại Thuận Giao",
+        "description": "Norton Park Home: căn hộ cho gia đình trẻ tại Phường Thuận Giao, TP.HCM; mật độ xây dựng 20%, 2,5 ha cây xanh, thảm cỏ cho trẻ nhỏ, căn 2PN, 3PN, Duplex."
       }
     },
     "/vi-tri": {

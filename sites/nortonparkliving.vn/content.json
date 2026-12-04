@@ -77,61 +77,85 @@
   },
   "seo": {
     "/": {
-      "title": "Norton Park Living — Sống xanh giữa rừng Miyawaki Thuận Giao",
-      "description": "Norton Park Living: 2,5 ha cảnh quan rừng Miyawaki, hồ bơi, Work Hub, mật độ xây dựng 20% trên 7,9 ha tại Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM."
+      "vi": {
+        "title": "Norton Park Living — Sống xanh giữa rừng Miyawaki Thuận Giao",
+        "description": "Norton Park Living: 2,5 ha cảnh quan rừng Miyawaki, hồ bơi, Work Hub, mật độ xây dựng 20% trên 7,9 ha tại Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM."
+      }
     },
     "/vi-tri": {
-      "title": "Vị trí Norton Park Living — Ốc đảo xanh tại Thuận Giao",
-      "description": "Norton Park Living ở Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: không gian xanh liền kề AEON Mall Thuận Giao, gần KCN VSIP 1. Xem bản đồ kết nối.",
-      "h1": "Vị trí Norton Park Living — ốc đảo xanh trên Đại lộ Bình Dương, TP.HCM"
+      "vi": {
+        "title": "Vị trí Norton Park Living — Ốc đảo xanh tại Thuận Giao",
+        "description": "Norton Park Living ở Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: không gian xanh liền kề AEON Mall Thuận Giao, gần KCN VSIP 1. Xem bản đồ kết nối.",
+        "h1": "Vị trí Norton Park Living — ốc đảo xanh trên Đại lộ Bình Dương, TP.HCM"
+      }
     },
     "/tien-ich": {
-      "title": "Tiện ích Norton Park Living — Rừng Miyawaki, Work Hub",
-      "description": "Sống xanh tại Norton Park Living: 2,5 ha cảnh quan rừng Miyawaki, hồ bơi trung tâm, lối dạo cây xanh, Work Hub, BBQ và Podium Shop. Đặt lịch trải nghiệm.",
-      "h1": "Tiện ích sống xanh tại Norton Park Living"
+      "vi": {
+        "title": "Tiện ích Norton Park Living — Rừng Miyawaki, Work Hub",
+        "description": "Sống xanh tại Norton Park Living: 2,5 ha cảnh quan rừng Miyawaki, hồ bơi trung tâm, lối dạo cây xanh, Work Hub, BBQ và Podium Shop. Đặt lịch trải nghiệm.",
+        "h1": "Tiện ích sống xanh tại Norton Park Living"
+      }
     },
     "/mat-bang": {
-      "title": "Mặt bằng Norton Park Living — Căn hộ hai mặt thoáng",
-      "description": "Mặt bằng Norton Park Living Phân khu B: Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn, Shophouse; hơn 95% căn hai mặt thoáng, kèm GFA, NSA từng căn.",
-      "h1": "Mặt bằng căn hộ Norton Park Living — Phân khu B"
+      "vi": {
+        "title": "Mặt bằng Norton Park Living — Căn hộ hai mặt thoáng",
+        "description": "Mặt bằng Norton Park Living Phân khu B: Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn, Shophouse; hơn 95% căn hai mặt thoáng, kèm GFA, NSA từng căn.",
+        "h1": "Mặt bằng căn hộ Norton Park Living — Phân khu B"
+      }
     },
     "/tong-quan": {
-      "title": "Norton Park Living — Tổng quan dự án xanh 7,9 ha",
-      "description": "Norton Park Living: dự án 7,9 ha của Gamuda Land với 2,5 ha cảnh quan, mật độ xây dựng 20%, 6 toà tháp 19 tầng, 1.286 sản phẩm, bàn giao dự kiến Q3/2029.",
-      "h1": "Tổng quan Norton Park Living — dự án xanh của Gamuda Land"
+      "vi": {
+        "title": "Norton Park Living — Tổng quan dự án xanh 7,9 ha",
+        "description": "Norton Park Living: dự án 7,9 ha của Gamuda Land với 2,5 ha cảnh quan, mật độ xây dựng 20%, 6 toà tháp 19 tầng, 1.286 sản phẩm, bàn giao dự kiến Q3/2029.",
+        "h1": "Tổng quan Norton Park Living — dự án xanh của Gamuda Land"
+      }
     },
     "/gia-ban": {
-      "title": "Giá Norton Park Living — Từ 66 triệu/m² (11/2026)",
-      "description": "Giá Norton Park Living tháng 11/2026: đơn giá từ 66 triệu/m²; Studio khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. Xem giá từng loại căn, nhận báo giá.",
-      "h1": "Giá căn hộ Norton Park Living — Bảng giá tham khảo 11/2026"
+      "vi": {
+        "title": "Giá Norton Park Living — Từ 66 triệu/m² (11/2026)",
+        "description": "Giá Norton Park Living tháng 11/2026: đơn giá từ 66 triệu/m²; Studio khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. Xem giá từng loại căn, nhận báo giá.",
+        "h1": "Giá căn hộ Norton Park Living — Bảng giá tham khảo 11/2026"
+      }
     },
     "/chinh-sach-ban-hang": {
-      "title": "Chính sách Norton Park Living — Chiết khấu đến 10%",
-      "description": "Chính sách bán hàng Norton Park Living: 5 phương thức thanh toán, chiết khấu 1% đến 10%, vay ngân hàng hỗ trợ lãi suất; HĐMB 12/2026, bàn giao 09/2029.",
-      "h1": "Phương thức thanh toán và chính sách bán hàng Norton Park Living"
+      "vi": {
+        "title": "Chính sách Norton Park Living — Chiết khấu đến 10%",
+        "description": "Chính sách bán hàng Norton Park Living: 5 phương thức thanh toán, chiết khấu 1% đến 10%, vay ngân hàng hỗ trợ lãi suất; HĐMB 12/2026, bàn giao 09/2029.",
+        "h1": "Phương thức thanh toán và chính sách bán hàng Norton Park Living"
+      }
     },
     "/chu-dau-tu": {
-      "title": "Chủ đầu tư Norton Park Living — Tập đoàn Gamuda Land",
-      "description": "Norton Park Living do Gamuda Land, đơn vị bất động sản của Gamuda Berhad (Malaysia), phát triển; tại Việt Nam có 11 dự án như Gamuda City, Celadon City.",
-      "h1": "Chủ đầu tư Norton Park Living: Gamuda Land"
+      "vi": {
+        "title": "Chủ đầu tư Norton Park Living — Tập đoàn Gamuda Land",
+        "description": "Norton Park Living do Gamuda Land, đơn vị bất động sản của Gamuda Berhad (Malaysia), phát triển; tại Việt Nam có 11 dự án như Gamuda City, Celadon City.",
+        "h1": "Chủ đầu tư Norton Park Living: Gamuda Land"
+      }
     },
     "/tien-do": {
-      "title": "Tiến độ Norton Park Living — Cập nhật thi công 11/2026",
-      "description": "Cập nhật thi công Norton Park Living 11/2026: cọc, tường vây và tầng hầm Phân khu B; HĐMB dự kiến 12/2026, bàn giao Q3/2029; tình trạng pháp lý dự án.",
-      "h1": "Tiến độ thi công và pháp lý Norton Park Living"
+      "vi": {
+        "title": "Tiến độ Norton Park Living — Cập nhật thi công 11/2026",
+        "description": "Cập nhật thi công Norton Park Living 11/2026: cọc, tường vây và tầng hầm Phân khu B; HĐMB dự kiến 12/2026, bàn giao Q3/2029; tình trạng pháp lý dự án.",
+        "h1": "Tiến độ thi công và pháp lý Norton Park Living"
+      }
     },
     "/hoi-dap": {
-      "title": "Câu hỏi về Norton Park Living — Giá, tiện ích, bàn giao",
-      "description": "Hỏi đáp Norton Park Living: vị trí, quy mô, tiện ích xanh, loại căn, giá bán, 5 phương thức thanh toán, sở hữu lâu dài, tiêu chuẩn bàn giao và nhà mẫu.",
-      "h1": "Câu hỏi thường gặp về Norton Park Living"
+      "vi": {
+        "title": "Câu hỏi về Norton Park Living — Giá, tiện ích, bàn giao",
+        "description": "Hỏi đáp Norton Park Living: vị trí, quy mô, tiện ích xanh, loại căn, giá bán, 5 phương thức thanh toán, sở hữu lâu dài, tiêu chuẩn bàn giao và nhà mẫu.",
+        "h1": "Câu hỏi thường gặp về Norton Park Living"
+      }
     },
     "/bang-tinh-gia": {
-      "title": "Bảng giá Norton Park Living — Tra 63 layout, giá dự kiến",
-      "description": "Tra giá dự kiến Norton Park Living theo loại căn, layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức từ dự án."
+      "vi": {
+        "title": "Bảng giá Norton Park Living — Tra 63 layout, giá dự kiến",
+        "description": "Tra giá dự kiến Norton Park Living theo loại căn, layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức từ dự án."
+      }
     },
     "/tin-tuc": {
-      "title": "Tin Norton Park Living — Sống xanh, tiến độ, thị trường",
-      "description": "Tin Norton Park Living: sự kiện, tiến độ, pháp lý, câu chuyện cảnh quan và tiện ích, hạ tầng Thuận Giao – Bình Dương cùng góc nhìn thị trường căn hộ."
+      "vi": {
+        "title": "Tin Norton Park Living — Sống xanh, tiến độ, thị trường",
+        "description": "Tin Norton Park Living: sự kiện, tiến độ, pháp lý, câu chuyện cảnh quan và tiện ích, hạ tầng Thuận Giao – Bình Dương cùng góc nhìn thị trường căn hộ."
+      }
     }
   }
 }

@@ -77,61 +77,85 @@
   },
   "seo": {
     "/": {
-      "title": "Norton Park Residences — Giá, thanh toán căn hộ Bình Dương",
-      "description": "Norton Park Residences của Gamuda Land tại Đại lộ Bình Dương, P. Thuận Giao: bảng giá từ 66 triệu/m², 5 phương thức thanh toán, bàn giao dự kiến Q3/2029."
+      "vi": {
+        "title": "Norton Park Residences — Giá, thanh toán căn hộ Bình Dương",
+        "description": "Norton Park Residences của Gamuda Land tại Đại lộ Bình Dương, P. Thuận Giao: bảng giá từ 66 triệu/m², 5 phương thức thanh toán, bàn giao dự kiến Q3/2029."
+      }
     },
     "/vi-tri": {
-      "title": "Vị trí Norton Park Residences — Mặt tiền Đại lộ Bình Dương",
-      "description": "Norton Park Residences, Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: liền kề AEON Mall Thuận Giao, gần KCN VSIP 1 — vị trí tạo giá trị dài hạn.",
-      "h1": "Vị trí Norton Park Residences — mặt tiền Đại lộ Bình Dương, Phường Thuận Giao"
+      "vi": {
+        "title": "Vị trí Norton Park Residences — Mặt tiền Đại lộ Bình Dương",
+        "description": "Norton Park Residences, Số 5 Đại lộ Bình Dương, Phường Thuận Giao, TP.HCM: liền kề AEON Mall Thuận Giao, gần KCN VSIP 1 — vị trí tạo giá trị dài hạn.",
+        "h1": "Vị trí Norton Park Residences — mặt tiền Đại lộ Bình Dương, Phường Thuận Giao"
+      }
     },
     "/tien-ich": {
-      "title": "Tiện ích Norton Park Residences — Hồ bơi, Work Hub, Podium",
-      "description": "Tiện ích nội khu Norton Park Residences: hồ bơi trung tâm, Work Hub, quảng trường BBQ, dãy Podium Shop và 2,5 ha cảnh quan rừng Miyawaki. Đặt lịch xem nhà mẫu.",
-      "h1": "Tiện ích nội khu Norton Park Residences"
+      "vi": {
+        "title": "Tiện ích Norton Park Residences — Hồ bơi, Work Hub, Podium",
+        "description": "Tiện ích nội khu Norton Park Residences: hồ bơi trung tâm, Work Hub, quảng trường BBQ, dãy Podium Shop và 2,5 ha cảnh quan rừng Miyawaki. Đặt lịch xem nhà mẫu.",
+        "h1": "Tiện ích nội khu Norton Park Residences"
+      }
     },
     "/mat-bang": {
-      "title": "Mặt bằng Norton Park Residences — Diện tích GFA, NSA",
-      "description": "Mặt bằng Norton Park Residences Phân khu B: diện tích GFA, NSA của Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn và Shophouse. Nhận mặt bằng chi tiết.",
-      "h1": "Mặt bằng và diện tích căn hộ Norton Park Residences"
+      "vi": {
+        "title": "Mặt bằng Norton Park Residences — Diện tích GFA, NSA",
+        "description": "Mặt bằng Norton Park Residences Phân khu B: diện tích GFA, NSA của Studio, 1PN, 2PN, 2PN+, 3PN, Duplex, căn sân vườn và Shophouse. Nhận mặt bằng chi tiết.",
+        "h1": "Mặt bằng và diện tích căn hộ Norton Park Residences"
+      }
     },
     "/tong-quan": {
-      "title": "Norton Park Residences — Thông tin dự án Gamuda Land",
-      "description": "Thông tin Norton Park Residences: 7,9 ha, 6 toà tháp 19 tầng, 1.286 sản phẩm, mật độ xây dựng 20%, sở hữu lâu dài, ký HĐMB 12/2026, bàn giao dự kiến Q3/2029.",
-      "h1": "Thông tin dự án Norton Park Residences — Gamuda Land"
+      "vi": {
+        "title": "Norton Park Residences — Thông tin dự án Gamuda Land",
+        "description": "Thông tin Norton Park Residences: 7,9 ha, 6 toà tháp 19 tầng, 1.286 sản phẩm, mật độ xây dựng 20%, sở hữu lâu dài, ký HĐMB 12/2026, bàn giao dự kiến Q3/2029.",
+        "h1": "Thông tin dự án Norton Park Residences — Gamuda Land"
+      }
     },
     "/gia-ban": {
-      "title": "Bảng giá Norton Park Residences — Từ 66 triệu/m²",
-      "description": "Bảng giá Norton Park Residences 11/2026: đơn giá từ 66 triệu/m²; Studio từ khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. So sánh giá và nhận báo giá.",
-      "h1": "Bảng giá Norton Park Residences — giá tham khảo tháng 11/2026"
+      "vi": {
+        "title": "Bảng giá Norton Park Residences — Từ 66 triệu/m²",
+        "description": "Bảng giá Norton Park Residences 11/2026: đơn giá từ 66 triệu/m²; Studio từ khoảng 2,78 tỷ, 2PN từ 4,38 tỷ, 3PN từ 6,29 tỷ. So sánh giá và nhận báo giá.",
+        "h1": "Bảng giá Norton Park Residences — giá tham khảo tháng 11/2026"
+      }
     },
     "/chinh-sach-ban-hang": {
-      "title": "Thanh toán Norton Park Residences — Chiết khấu đến 10%",
-      "description": "Norton Park Residences có 5 phương thức thanh toán, chiết khấu từ 1% đến 10%, phương án vay ngân hàng hỗ trợ lãi suất; HĐMB 12/2026, bàn giao 09/2029.",
-      "h1": "Phương thức thanh toán và chiết khấu Norton Park Residences"
+      "vi": {
+        "title": "Thanh toán Norton Park Residences — Chiết khấu đến 10%",
+        "description": "Norton Park Residences có 5 phương thức thanh toán, chiết khấu từ 1% đến 10%, phương án vay ngân hàng hỗ trợ lãi suất; HĐMB 12/2026, bàn giao 09/2029.",
+        "h1": "Phương thức thanh toán và chiết khấu Norton Park Residences"
+      }
     },
     "/chu-dau-tu": {
-      "title": "Gamuda Land — Năng lực chủ đầu tư Norton Park",
-      "description": "Năng lực Gamuda Land, chủ đầu tư Norton Park Residences: thuộc Gamuda Berhad (Malaysia), có mặt tại Việt Nam từ 2007, 11 dự án như Gamuda City, Celadon City.",
-      "h1": "Năng lực chủ đầu tư Gamuda Land"
+      "vi": {
+        "title": "Gamuda Land — Năng lực chủ đầu tư Norton Park",
+        "description": "Năng lực Gamuda Land, chủ đầu tư Norton Park Residences: thuộc Gamuda Berhad (Malaysia), có mặt tại Việt Nam từ 2007, 11 dự án như Gamuda City, Celadon City.",
+        "h1": "Năng lực chủ đầu tư Gamuda Land"
+      }
     },
     "/tien-do": {
-      "title": "Tiến độ, pháp lý Norton Park Residences — Bàn giao Q3/2029",
-      "description": "Norton Park Residences 11/2026: thi công cọc, tường vây, tầng hầm Phân khu B; dự kiến ký HĐMB 12/2026, bàn giao Q3/2029. Xem hồ sơ pháp lý đã công bố.",
-      "h1": "Tiến độ và pháp lý dự án Norton Park Residences"
+      "vi": {
+        "title": "Tiến độ, pháp lý Norton Park Residences — Bàn giao Q3/2029",
+        "description": "Norton Park Residences 11/2026: thi công cọc, tường vây, tầng hầm Phân khu B; dự kiến ký HĐMB 12/2026, bàn giao Q3/2029. Xem hồ sơ pháp lý đã công bố.",
+        "h1": "Tiến độ và pháp lý dự án Norton Park Residences"
+      }
     },
     "/hoi-dap": {
-      "title": "Hỏi đáp Norton Park Residences — Giá, thanh toán, sở hữu",
-      "description": "Hỏi đáp Norton Park Residences: giá bán, 5 phương thức thanh toán, chiết khấu, vay ngân hàng, sở hữu lâu dài, pháp lý, tiến độ bàn giao, vị trí và nhà mẫu.",
-      "h1": "Hỏi đáp mua căn hộ Norton Park Residences"
+      "vi": {
+        "title": "Hỏi đáp Norton Park Residences — Giá, thanh toán, sở hữu",
+        "description": "Hỏi đáp Norton Park Residences: giá bán, 5 phương thức thanh toán, chiết khấu, vay ngân hàng, sở hữu lâu dài, pháp lý, tiến độ bàn giao, vị trí và nhà mẫu.",
+        "h1": "Hỏi đáp mua căn hộ Norton Park Residences"
+      }
     },
     "/bang-tinh-gia": {
-      "title": "Tính giá Norton Park Residences — Giá dự kiến 63 layout",
-      "description": "Công cụ tính giá dự kiến Norton Park Residences theo loại căn và layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức."
+      "vi": {
+        "title": "Tính giá Norton Park Residences — Giá dự kiến 63 layout",
+        "description": "Công cụ tính giá dự kiến Norton Park Residences theo loại căn và layout: diện tích GFA/NSA, mặt bằng minh hoạ, đơn giá từ 66 triệu/m². Nhận báo giá chính thức."
+      }
     },
     "/tin-tuc": {
-      "title": "Tin Norton Park Residences — Thị trường, giá, tiến độ",
-      "description": "Tin Norton Park Residences: diễn biến thị trường căn hộ phía Bắc TP.HCM, chính sách bán hàng, tiến độ xây dựng, pháp lý và hạ tầng khu vực Thuận Giao."
+      "vi": {
+        "title": "Tin Norton Park Residences — Thị trường, giá, tiến độ",
+        "description": "Tin Norton Park Residences: diễn biến thị trường căn hộ phía Bắc TP.HCM, chính sách bán hàng, tiến độ xây dựng, pháp lý và hạ tầng khu vực Thuận Giao."
+      }
     }
   }
 }

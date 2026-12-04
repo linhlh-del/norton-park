@@ -46,7 +46,8 @@ for (const d of domains) {
     const e = check(k, def, typeof v === 'string' ? v : v?.vi, HEADING.test(k));
     if (e) out.push(e);
   }
-  for (const [path, p] of Object.entries(c.seo || {})) {
+  for (const [path, raw] of Object.entries(c.seo || {})) {
+    const p = raw?.vi && typeof raw.vi === 'object' ? raw.vi : raw;
     const base = pageDefaults[path];
     if (!base) { out.push(`seo ${path}: route không tồn tại`); continue; }
     for (const f of ['title', 'description', 'h1']) {

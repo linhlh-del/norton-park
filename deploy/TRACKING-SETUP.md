@@ -17,9 +17,26 @@ hostname, bỏ mọi ID của Palm River.
 
 ## Trạng thái
 
-- **Chưa có GTM container nào cho Norton Park** → không domain nào tải GTM (code chỉ ghi `window.dataLayer`).
-  `VITE_GTM_ID` trong `sites/<domain>/site.env` đang để dạng chú thích (`# VITE_GTM_ID=GTM-XXXXXXX`).
-- **Chưa có GA4 property / Measurement ID** → biến `CONST - GA4 ID` trong file import để `G-XXXXXXXXXX`.
+- **Mỗi domain một container GTM + một property GA4** (tài khoản GA4 ReverTech `77196470`). Live đã tải đúng (audit 08/12):
+
+  | Domain | GTM | GA4 (property) | Container |
+  | --- | --- | --- | --- |
+  | `canho-nortonpark.vn` | GTM-W6NG6NDX | G-1NKT0S2MY2 (564490217) | **Version 2 (08/12): đã có tag sự kiện** |
+  | `nortonpark-binhduong.vn` | GTM-PJJ2DRLT | G-7EHH3Y05HJ (564428275) | Version 1 (chỉ tag GA mặc định) |
+  | `nortonparkhome.vn` | GTM-54Q77G48 | G-Z99J4TY20H (564500263) | Version 1 |
+  | `nortonparkliving.vn` | GTM-5RMRFCB5 | G-YT0EZ82974 (564428276) | Version 1 |
+  | `nortonparkresidences.com` | GTM-N3PVVXFS | G-FB3BTC9GQF (564449853) | Version 1 |
+
+  Trong GTM, các container này nằm ở mục **Inherited access**. Ở trang chủ GTM phải tick "Inherited access" thì mới thấy (mặc định chỉ hiện Direct access).
+- **Cách làm cho 1 container (đã làm với canho-nortonpark.vn, 08/12):**
+  1. Import `deploy/gtm-norton-park-import.json` theo kiểu **Merge**, chọn Overwrite conflicting. Trước khi import, sửa file như sau:
+     - điền 5 mã GA4 ở bảng trên vào `CONST - GA4 ID`;
+     - **bỏ tag `Google tag - GA4`**, vì container đã có sẵn tag "Google Analytics G-…" (loại tag mới, gắn với stream);
+     - **bỏ 4 tag Google Ads + Clarity cùng 2 biến của chúng**: `conversionId` giữ chỗ `XXXXXXXXXX` làm GTM báo "File format is invalid".
+  2. Mở tag sẵn có "Google Analytics G-…" → Configuration settings → thêm `send_page_view = false` và `traffic_type = {{DLV - traffic_type}}`.
+     Như vậy `page_view` chỉ đi qua tag "GA4 event - page_view" (sự kiện `virtual_page_view`); đã kiểm tra: mỗi lần tải trang có đúng 1 `page_view`.
+  3. Publish. Trong GA4 → stream → Enhanced measurement: tắt **Scrolls** và **Page changes based on browser history events**.
+- `VITE_GTM_ID` trong `sites/canho-nortonpark.vn/site.env` đã điền `GTM-W6NG6NDX`. 4 domain còn lại vẫn để dạng chú thích (bản live có GTM là nhờ CMS head hoặc site.env trên VPS); cần điền trước lần build tới.
 - **Chưa có Google Ads** → `CONST - Google Ads ID` = `AW-XXXXXXXXXX`, 4 tag Ads ở trạng thái **Paused**. Clarity: Paused, ID trống.
 - Dashboard CMS (Supabase `collect`) vẫn nhận sự kiện như cũ (xem mục CMS bên dưới).
 - **Dữ liệu thử trong CMS (Supabase, mục head)**: `ga4Id = G-ALLNORT123` (mọi domain), `gtmId = GTM-HOME1234`

@@ -4,11 +4,12 @@ import {
   leadAttribution,
   pushGenerateLead,
 } from './analytics';
+import { getRecaptchaToken } from './recaptcha';
 
 /**
- * Gửi lead song song tới:
- * 1. Cloudflare Worker (be/norton-park-lead-worker) → Apps Script (Google Sheet) & CMS Supabase.
- * 2. Same-origin proxy (/__rever_intake) → Nginx / Vite dev server đính kèm X-Intake-Key ở tầng server (không lộ key ra browser).
+ * Gửi lead tới Cloudflare Worker (be/norton-park-lead-worker). Worker kiểm tra reCAPTCHA (v3 + ô checkbox v2)
+ * rồi mới ghi Google Sheet (Apps Script), gửi Rever Lead Intake (X-Intake-Key nằm trong secret của Worker)
+ * và đồng bộ CMS Supabase. Trình duyệt không còn gọi /__rever_intake.
  *
  * Đặt endpoint trong .env.production: VITE_LEAD_ENDPOINT=https://<worker>.workers.dev/lead
  * generate_lead chỉ bắn khi gửi thành công — trang /cam-on không bắn conversion.
@@ -19,129 +20,6 @@ import {
  */
 const ENDPOINT = import.meta.env.VITE_LEAD_ENDPOINT;
 const TIMEOUT_MS = 20000;
-
-const REVER_INTAKE_PROXY_PATH = '/__rever_intake';
-const REVER_INTAKE_TIMEOUT_MS = 8000;
-
-function toStr(val) {
-  return val == null ? '' : String(val).trim();
-}
-
-function normalizePhoneForRever(raw) {
-  let d = toStr(raw).replace(/[^\d+]/g, '');
-  if (d.startsWith('+84')) d = '0' + d.slice(3);
-  else if (d.startsWith('84') && d.length === 11) d = '0' + d.slice(2);
-  const digits = d.replace(/\D/g, '');
-  return digits || toStr(raw);
-}
-
-function splitVietnameseName(rawName) {
-  const cleaned = toStr(rawName).replace(/\s+/g, ' ');
-  if (!cleaned) return { firstName: '', lastName: '' };
-  const parts = cleaned.split(' ');
-  if (parts.length === 1) {
-    return { firstName: parts[0], lastName: '' };
-  }
-  return {
-    firstName: parts[parts.length - 1],
-    lastName: parts.slice(0, -1).join(' '),
-  };
-}
-
-/**
- * Chuyển toàn bộ payload gửi về Worker sang format chuẩn của Rever Lead Intake API,
- * khớp đầy đủ các trường trên form "Cập nhật thông tin liên hệ" của My Rever:
- * - phone, last_name (Họ và tên đệm), first_name (Tên)
- * - email, nhu_cau (Nhu cầu), tags
- * - custom_fields (utm_source, utm_campaign, utm_medium, utm_content + toàn bộ cột tracking)
- * - note (Ghi chú thêm về lead): ghép need / nhu_cau / message bằng dấu " | " (text thuần, không JSON).
- */
-export function buildReverIntakePayload(workerPayload) {
-  const phone = normalizePhoneForRever(workerPayload.phone);
-  const fullName = toStr(workerPayload.name).replace(/\s+/g, ' ');
-  const { firstName, lastName } = splitVietnameseName(fullName);
-  const email = toStr(workerPayload.email);
-  const need = toStr(workerPayload.apartment_types ?? workerPayload.need);
-  const nhuCau = toStr(workerPayload.nhu_cau);
-  const message = toStr(workerPayload.message);
-  const formType = toStr(workerPayload.form_type);
-  const submittedAt = toStr(workerPayload.submitted_at);
-  const timestamp = toStr(workerPayload.timestamp) || submittedAt;
-  const sourceUrl = toStr(workerPayload.source_url);
-  const utmSource = toStr(workerPayload.utm_source);
-  const utmCampaign = toStr(workerPayload.utm_campaign);
-  const utmMedium = toStr(workerPayload.utm_medium);
-  const utmContent = toStr(workerPayload.utm_content);
-  const utmTerm = toStr(workerPayload.utm_term);
-
-  const sourceText =
-    toStr(workerPayload.source) ||
-    (formType ? `Norton Park - ${formType}` : 'Norton Park');
-  const sourceData = sourceUrl || toStr(workerPayload.page_url);
-
-  // Ghép text thuần từ need, nhu_cau, message (loại bỏ rỗng & trùng lặp), cách nhau bằng " | "
-  const noteParts = [];
-  for (const part of [need, nhuCau, message]) {
-    if (part && !noteParts.includes(part)) {
-      noteParts.push(part);
-    }
-  }
-  const note = noteParts.join(' | ');
-
-  const customFields = {
-    utm_source: utmSource,
-    utm_campaign: utmCampaign,
-    utm_medium: utmMedium,
-    utm_content: utmContent,
-    utm_term: utmTerm,
-    timestamp,
-    name: fullName,
-    phonenumber: phone,
-    email,
-    need,
-    apartment_types: need,
-    message,
-    form_type: formType,
-    source_url: sourceUrl,
-    page_url: toStr(workerPayload.page_url),
-    referrer: toStr(workerPayload.referrer),
-    submitted_at: submittedAt,
-  };
-
-  for (const [key, rawVal] of Object.entries(workerPayload)) {
-    if (
-      !(key in customFields) &&
-      key !== 'phone' &&
-      key !== 'website' &&
-      rawVal != null &&
-      toStr(rawVal) !== ''
-    ) {
-      customFields[key] = toStr(rawVal);
-    }
-  }
-
-  const payload = {
-    phone,
-    first_name: firstName,
-    custom_fields: {
-      ...customFields,
-      source: sourceText,
-    },
-  };
-
-  if (lastName) payload.last_name = lastName;
-  if (email) payload.email = email;
-  if (sourceData) payload.source_data = sourceData;
-  if (note) payload.note = note;
-  if (formType) payload.tags = [formType];
-  if (need) {
-    payload.nhu_cau = need;
-  } else if (message) {
-    payload.nhu_cau = message;
-  }
-
-  return payload;
-}
 
 async function sendToWorker(workerPayload) {
   if (!ENDPOINT) {
@@ -176,50 +54,15 @@ async function sendToWorker(workerPayload) {
   }
 }
 
-async function sendToReverIntake(workerPayload) {
-  // Chặn bot điền honeypot gửi rác sang Rever Intake
-  if (toStr(workerPayload.website) !== '') {
-    return { skipped: true, ok: true };
-  }
+/* Gửi lại đúng dữ liệu vừa lỗi (mạng chập chờn) → giữ lead_id cũ để Worker / Apps Script không ghi 2 dòng.
+   Khách gửi lần mới (khác dữ liệu, hoặc sau khi đã thành công) → lead_id mới. */
+let pendingLead;
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REVER_INTAKE_TIMEOUT_MS);
-  try {
-    // Gọi qua same-origin proxy /__rever_intake; Nginx (production) hoặc Vite proxy (dev)
-    // tự đính kèm X-Intake-Key ở phía server để tuyệt đối không lộ API key ra trình duyệt.
-    const res = await fetch(REVER_INTAKE_PROXY_PATH, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(buildReverIntakePayload(workerPayload)),
-      signal: controller.signal,
-    });
-    const data = await res.json().catch(() => null);
-    if (!res.ok) {
-      if (import.meta.env.DEV) {
-        console.error('[Rever Intake] API trả lỗi:', res.status, data);
-      }
-      return {
-        ok: false,
-        errorMessage: data?.error_msg || 'Gửi thông tin không thành công, vui lòng thử lại.',
-      };
-    }
-    return { ok: true, data };
-  } catch (err) {
-    if (import.meta.env.DEV) {
-      console.error('[Rever Intake] Lỗi kết nối:', err);
-    }
-    return {
-      ok: false,
-      errorMessage: 'Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.',
-    };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-export async function submitLead(payload, formId = 'unknown') {
+export async function submitLead(payload, formId = 'unknown', checkboxToken = '') {
   const identity = getAnalyticsIdentity();
-  const clientLeadId = createLeadId();
+  const signature = JSON.stringify([payload, formId]);
+  if (pendingLead?.signature !== signature) pendingLead = { signature, id: createLeadId() };
+  const clientLeadId = pendingLead.id;
   const submittedAt = new Date().toISOString();
 
   const body = {
@@ -238,33 +81,29 @@ export async function submitLead(payload, formId = 'unknown') {
     visitor_id: identity.visitor_id || '',
     session_id: identity.session_id || '',
     ga_client_id: identity.ga_client_id || '',
+    ga_session_id: identity.ga_session_id || '',
   };
 
   if (!ENDPOINT) {
-    // Dev chưa cấu hình VITE_LEAD_ENDPOINT: thử gửi Rever proxy nếu có REVER_INTAKE_KEY, nếu không chỉ log console
-    const reverRes = await sendToReverIntake(body);
-    if (!reverRes.ok) {
-      console.info('[lead] Chưa cấu hình VITE_LEAD_ENDPOINT — dữ liệu:', body);
-    }
+    console.info('[lead] Chưa cấu hình VITE_LEAD_ENDPOINT — dữ liệu:', body);
+    pendingLead = undefined;
     return { ok: true };
   }
 
-  const [workerResult, reverResult] = await Promise.all([
-    sendToWorker(body),
-    sendToReverIntake(body),
-  ]);
-
-  const primaryOk = ENDPOINT ? workerResult.ok : reverResult.ok;
-  if (!primaryOk) {
-    throw new Error(
-      workerResult.errorMessage ||
-      reverResult.errorMessage ||
-      'Gửi thông tin không thành công, vui lòng thử lại.',
-    );
+  /* token reCAPTCHA chỉ gửi Worker, không lưu Sheet / Rever */
+  const recaptchaToken = await getRecaptchaToken();
+  const workerResult = await sendToWorker({
+    ...body,
+    recaptcha_token: recaptchaToken || '',
+    recaptcha_checkbox_token: checkboxToken || '',
+  });
+  if (!workerResult.ok) {
+    throw new Error(workerResult.errorMessage || 'Gửi thông tin không thành công, vui lòng thử lại.');
   }
+  pendingLead = undefined;
 
   // Bot điền ô honeypot: giả vờ thành công nhưng không bắn conversion generate_lead
-  if (toStr(body.website) !== '') {
+  if (String(body.website || '').trim() !== '') {
     return { ok: true };
   }
 
@@ -279,6 +118,7 @@ export async function submitLead(payload, formId = 'unknown') {
     visitorId: identity.visitor_id,
     sessionId: identity.session_id,
     gaClientId: identity.ga_client_id,
+    gaSessionId: identity.ga_session_id,
     phone: body.phone,
   });
   return { ok: true };

@@ -91,7 +91,7 @@ function ContactPopup({ position, onClose }) {
   const firstInput = useRef(null);
   const [errors, setErrors] = useState({});
   const formId = popupFormId(position);
-  const { send, status, error } = useLeadSubmit(formId);
+  const { send, status, error, captcha, verified } = useLeadSubmit(formId);
   const [logoOk, setLogoOk] = useState(() => hasImage(LOGO));
   const [mediaOk, setMediaOk] = useState(() => hasImage(SIDE));
 
@@ -177,8 +177,9 @@ function ContactPopup({ position, onClose }) {
               </div>
               <input type="hidden" name="page_variant" value="norton_park_lead_a" />
 
+              {captcha}
               {status === 'failed' && <p role="alert" className="m-0 text-sm text-[#b3412e]">{error || t('form.err.send')} {t('form.err.orCall', { phone: contact.hotline })}</p>}
-              <button type="submit" className="btn btn-solid mt-1 w-full" disabled={status === 'sending'}>
+              <button type="submit" className="btn btn-solid mt-1 w-full" disabled={!verified || status === 'sending'}>
                 {status === 'sending' ? t('sending') : t('form.getPrice')}
                 <span aria-hidden="true">→</span>
               </button>

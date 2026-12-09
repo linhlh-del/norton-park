@@ -13,7 +13,7 @@ const errCls = 'min-h-4 text-xs text-[#b3412e]';
 export default function ConsultForm({ formId = 'register' }) {
   const t = useT();
   const { contact } = useSite();
-  const { send, status, error } = useLeadSubmit(formId);
+  const { send, status, error, captcha, verified } = useLeadSubmit(formId);
   const [errors, setErrors] = useState({});
 
   const submit = async (e) => {
@@ -52,9 +52,10 @@ export default function ConsultForm({ formId = 'register' }) {
           <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>
 
+        {captcha}
         {status === 'failed' && <p role="alert" className="m-0 text-sm text-[#b3412e]">{error || t('form.err.send')} {t('form.err.orCall', { phone: contact.hotline })}</p>}
         <div>
-          <button type="submit" className="btn btn-solid" disabled={status === 'sending'}>
+          <button type="submit" className="btn btn-solid" disabled={!verified || status === 'sending'}>
             {status === 'sending' ? t('sending') : t('form.getPrice')}
           </button>
         </div>

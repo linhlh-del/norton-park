@@ -111,7 +111,54 @@ function detectTouch() {
  * first_touch: nguồn đầu tiên đưa khách tới (giữ 90 ngày).
  * last_touch: nguồn gần nhất KHÔNG phải direct (mô hình "last non-direct click" như GA4).
  */
+/* ---------- click quảng cáo Google (gclid / gbraid / wbraid) ----------
+   Lưu vào cookie first-party np_google_click 90 ngày (cùng thời điểm click → clicked_at) để gửi kèm lead,
+   phục vụ import offline conversion lên Google Ads. Click mới trên URL ghi đè click cũ. */
+const GOOGLE_CLICK_KEYS = ['gclid', 'gbraid', 'wbraid'];
+const GOOGLE_CLICK_COOKIE = 'np_google_click';
+
+function readGoogleClickCookie() {
+  try {
+    const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + GOOGLE_CLICK_COOKIE + '=([^;]+)'));
+    const click = m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    return click && click.t > Date.now() - TTL ? click : null;
+  } catch {
+    return null;
+  }
+}
+
+function captureGoogleClick() {
+  const q = new URLSearchParams(location.search);
+  if (!GOOGLE_CLICK_KEYS.some((k) => q.get(k))) return;
+  const prev = readGoogleClickCookie();
+  const click = {};
+  for (const k of GOOGLE_CLICK_KEYS) click[k] = q.get(k)?.slice(0, 200) || '';
+  /* tải lại cùng URL quảng cáo → giữ nguyên thời điểm click ban đầu */
+  click.t = prev && GOOGLE_CLICK_KEYS.every((k) => (prev[k] || '') === click[k]) ? prev.t : Date.now();
+  try {
+    const maxAge = Math.ceil((click.t + TTL - Date.now()) / 1000);
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${GOOGLE_CLICK_COOKIE}=${encodeURIComponent(JSON.stringify(click))}; Path=/; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+  } catch { /* cookie bị chặn: vẫn còn bản trong np_first_touch / np_last_touch */ }
+}
+
+/** Click Google gần nhất: cookie → dự phòng localStorage (first/last touch). clicked_at dạng ISO. */
+function googleClick(ft, lt) {
+  const cookie = typeof document !== 'undefined' ? readGoogleClickCookie() : null;
+  const touch = [lt, ft].find((t) => t && GOOGLE_CLICK_KEYS.some((k) => t[k]));
+  const src = cookie || touch;
+  if (!src) return { gclid: '', gbraid: '', wbraid: '', clicked_at: '' };
+  const ts = cookie ? cookie.t : touch.ts;
+  return {
+    gclid: src.gclid || '',
+    gbraid: src.gbraid || '',
+    wbraid: src.wbraid || '',
+    clicked_at: ts ? new Date(ts).toISOString() : '',
+  };
+}
+
 function captureAttribution() {
+  captureGoogleClick();
   const now = detectTouch();
   const first = store.get(FIRST_KEY);
   if (!first || Date.now() - first.ts > TTL) store.set(FIRST_KEY, now);
@@ -147,9 +194,7 @@ export function leadAttribution() {
     utm_campaign: ft.utm_campaign || '',
     utm_content: ft.utm_content || '',
     utm_term: ft.utm_term || '',
-    gclid: lt.gclid || ft.gclid || '',
-    gbraid: lt.gbraid || ft.gbraid || '',
-    wbraid: lt.wbraid || ft.wbraid || '',
+    ...googleClick(ft, lt),
     fbclid: lt.fbclid || ft.fbclid || '',
     ttclid: lt.ttclid || ft.ttclid || '',
     lt_utm_source: direct(lt.utm_source),
@@ -382,12 +427,30 @@ export function getGaClientId() {
   }
 }
 
-/** Bộ 3 mã định danh ẩn danh của khách hiện tại để đính kèm vào lead & dataLayer. */
+/**
+ * Đọc GA4 Session ID từ cookie `_ga_<ID>` của Google tag (mỗi domain Norton có 1 property GA4 riêng nên
+ * không gắn cứng measurement ID). Hỗ trợ cả định dạng cũ "GS1.1.<sid>.…" và mới "GS2.1.s<sid>$o…".
+ */
+export function getGaSessionId() {
+  if (typeof document === 'undefined') return '';
+  try {
+    const m = document.cookie.match(/(?:^|;\s*)_ga_[A-Z0-9]+=([^;]+)/);
+    if (!m) return '';
+    const raw = decodeURIComponent(m[1]);
+    const sid = raw.match(/^GS\d\.\d\.s(\d+)/) || raw.match(/^GS\d\.\d\.(\d+)/);
+    return sid ? sid[1] : '';
+  } catch {
+    return '';
+  }
+}
+
+/** Bộ mã định danh ẩn danh của khách hiện tại để đính kèm vào lead & dataLayer. */
 export function getAnalyticsIdentity() {
   return {
     visitor_id: getOrCreateVisitorId(),
     session_id: getOrCreateSessionId(),
     ga_client_id: getGaClientId(),
+    ga_session_id: getGaSessionId(),
   };
 }
 
@@ -421,7 +484,7 @@ export function leadSource() {
  * Đồng bộ cùng 1 bộ ID (transaction_id/lead_id, user_id/visitor_id, ga_client_id) giữa GA4, Google Ads, Clarity và CRM.
  * SĐT chỉ ở dạng E.164 trong user_data (Enhanced Conversions), xoá khỏi dataLayer ngay sau đó.
  */
-export function pushGenerateLead({ formType, apartmentType, leadId, visitorId, sessionId, gaClientId, phone }) {
+export function pushGenerateLead({ formType, apartmentType, leadId, visitorId, sessionId, gaClientId, gaSessionId, phone }) {
   const phoneE164 = toE164(phone);
   const txId = leadId ? String(leadId) : uuid();
   const uid = visitorId || getOrCreateVisitorId();
@@ -438,6 +501,7 @@ export function pushGenerateLead({ formType, apartmentType, leadId, visitorId, s
     visitor_id: uid || undefined,
     session_id: sid || undefined,
     ga_client_id: cid || undefined,
+    ga_session_id: gaSessionId || getGaSessionId() || undefined,
     user_data: phoneE164 ? { phone_number: phoneE164 } : undefined,
   });
 

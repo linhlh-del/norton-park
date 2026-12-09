@@ -193,9 +193,10 @@ export default function Calculator() {
               quote.send({ name: fd.name, phone: fd.phone, email: fd.email, unitType: type.name, layout: layout.code, website: fd.website });
             }}>
               <ContactFields />
+              {quote.captcha}
               {quote.error && <p role="alert" className="m-0 text-sm text-[#b3412e]">{quote.error}</p>}
               <div>
-                <button type="submit" className="btn btn-solid" disabled={quote.status === 'sending'}>
+                <button type="submit" className="btn btn-solid" disabled={!quote.verified || quote.status === 'sending'}>
                   {quote.status === 'sending' ? t('sending') : t('pc.q.submit')}
                 </button>
               </div>

@@ -114,6 +114,21 @@ for d in "${DOMAINS[@]}"; do
 done
 
 step "6. nginx"
+if [ ! -f /etc/nginx/snippets/nortonpark-rever-intake-key.conf ]; then
+  if [ -f /etc/nginx/snippets/rever-intake-key.conf ]; then
+    cp /etc/nginx/snippets/rever-intake-key.conf /etc/nginx/snippets/nortonpark-rever-intake-key.conf
+    chmod 600 /etc/nginx/snippets/nortonpark-rever-intake-key.conf
+    warn "Đã chép tạm /etc/nginx/snippets/rever-intake-key.conf → nortonpark-rever-intake-key.conf (nhớ cập nhật X-Intake-Key riêng của Norton Park nếu có)."
+  else
+    cat > /etc/nginx/snippets/nortonpark-rever-intake-key.conf <<'EOF'
+# Điền X-Intake-Key thật của Norton Park trên My Rever (chmod 600, không commit vào Git):
+proxy_set_header X-Intake-Key "";
+proxy_pass https://my.rever.vn/api/lead-distribution/public/lead/intake;
+EOF
+    chmod 600 /etc/nginx/snippets/nortonpark-rever-intake-key.conf
+    warn "Đã tạo /etc/nginx/snippets/nortonpark-rever-intake-key.conf (còn trống X-Intake-Key) — điền key thật rồi reload nginx."
+  fi
+fi
 cp deploy/nortonpark-security.conf /etc/nginx/snippets/nortonpark-security.conf
 cp deploy/nginx-nortonpark.conf /etc/nginx/sites-available/nortonpark
 NGINX_VER=$(nginx -v 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)

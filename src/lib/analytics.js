@@ -119,7 +119,7 @@ function captureAttribution() {
 }
 
 const pick = (t, prefix) => t ? Object.fromEntries(
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'ttclid', 'referrer', 'landing_page']
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'referrer', 'landing_page']
     .filter((k) => t[k]).map((k) => [prefix + k, t[k]]),
 ) : {};
 
@@ -148,6 +148,8 @@ export function leadAttribution() {
     utm_content: ft.utm_content || '',
     utm_term: ft.utm_term || '',
     gclid: lt.gclid || ft.gclid || '',
+    gbraid: lt.gbraid || ft.gbraid || '',
+    wbraid: lt.wbraid || ft.wbraid || '',
     fbclid: lt.fbclid || ft.fbclid || '',
     ttclid: lt.ttclid || ft.ttclid || '',
     lt_utm_source: direct(lt.utm_source),
@@ -322,6 +324,90 @@ const uuid = () => {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 };
 
+let memVisitorId = '';
+let memSessionId = '';
+
+/** Sinh UUID mới cho mỗi lượt gửi lead (dùng chung cho lead_id, transaction_id GA4 & Google Ads). */
+export function createLeadId() {
+  return uuid();
+}
+
+/** Lấy hoặc khởi tạo visitor_id ẩn danh thống nhất giữa GTM/GA4 (user_id), CMS Tracker (cms_vid) và Lead CRM. */
+export function getOrCreateVisitorId() {
+  if (typeof window === 'undefined') return '';
+  try {
+    let vid = window.localStorage.getItem('cms_vid') || window.localStorage.getItem('np_vid');
+    if (!vid) vid = memVisitorId || uuid();
+    window.localStorage.setItem('cms_vid', vid);
+    memVisitorId = vid;
+    return vid;
+  } catch {
+    if (!memVisitorId) memVisitorId = uuid();
+    return memVisitorId;
+  }
+}
+
+/** Lấy hoặc khởi tạo session_id thống nhất với CMS Tracker (cms_sid, TTL 30 phút). */
+export function getOrCreateSessionId() {
+  if (typeof window === 'undefined') return '';
+  const SESSION_TTL_MS = 30 * 60 * 1000;
+  try {
+    const now = Date.now();
+    const last = Number(window.sessionStorage.getItem('cms_last') || 0);
+    let sid = window.sessionStorage.getItem('cms_sid');
+    if (!sid || (last > 0 && now - last > SESSION_TTL_MS)) {
+      sid = memSessionId || uuid();
+      window.sessionStorage.setItem('cms_sid', sid);
+    }
+    window.sessionStorage.setItem('cms_last', String(now));
+    memSessionId = sid;
+    return sid;
+  } catch {
+    if (!memSessionId) memSessionId = uuid();
+    return memSessionId;
+  }
+}
+
+/** Đọc GA4 Client ID từ cookie `_ga` (vd: "GA1.1.1718681953.1796639032" → "1718681953.1796639032"). */
+export function getGaClientId() {
+  if (typeof document === 'undefined') return '';
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)_ga=([^;]+)/);
+    if (!match) return '';
+    const raw = decodeURIComponent(match[1]).trim();
+    const parsed = raw.match(/^GA\d+\.\d+\.(.+)$/i);
+    return parsed ? parsed[1] : raw;
+  } catch {
+    return '';
+  }
+}
+
+/** Bộ 3 mã định danh ẩn danh của khách hiện tại để đính kèm vào lead & dataLayer. */
+export function getAnalyticsIdentity() {
+  return {
+    visitor_id: getOrCreateVisitorId(),
+    session_id: getOrCreateSessionId(),
+    ga_client_id: getGaClientId(),
+  };
+}
+
+function syncIdentityToDataLayer() {
+  try {
+    const visitorId = getOrCreateVisitorId();
+    const sessionId = getOrCreateSessionId();
+    if (visitorId) {
+      dataLayer().push({
+        user_id: visitorId,
+        visitor_id: visitorId,
+        session_id: sessionId || undefined,
+      });
+      if (typeof window.clarity === 'function') {
+        window.clarity('set', 'visitor_id', visitorId);
+      }
+    }
+  } catch { /* noop */ }
+}
+
 /** Kênh của lead: utm_source gần nhất (last non-direct) → lần đầu → (direct) */
 export function leadSource() {
   if (typeof window === 'undefined') return '(direct)';
@@ -332,18 +418,36 @@ export function leadSource() {
 
 /**
  * Gọi SAU KHI endpoint lead trả thành công (trang /cam-on KHÔNG bắn conversion).
- * transaction_id = id endpoint trả về (nếu có) hoặc UUID → Google Ads loại trùng.
+ * Đồng bộ cùng 1 bộ ID (transaction_id/lead_id, user_id/visitor_id, ga_client_id) giữa GA4, Google Ads, Clarity và CRM.
  * SĐT chỉ ở dạng E.164 trong user_data (Enhanced Conversions), xoá khỏi dataLayer ngay sau đó.
  */
-export function pushGenerateLead({ formType, apartmentType, leadId, phone }) {
+export function pushGenerateLead({ formType, apartmentType, leadId, visitorId, sessionId, gaClientId, phone }) {
   const phoneE164 = toE164(phone);
+  const txId = leadId ? String(leadId) : uuid();
+  const uid = visitorId || getOrCreateVisitorId();
+  const sid = sessionId || getOrCreateSessionId();
+  const cid = gaClientId || getGaClientId();
+
   track('generate_lead', {
     form_type: formType || 'unknown',
     apartment_type: apartmentType || '',
     lead_source: leadSource(),
-    transaction_id: leadId ? String(leadId) : uuid(),
+    transaction_id: txId,
+    lead_id: txId,
+    user_id: uid || undefined,
+    visitor_id: uid || undefined,
+    session_id: sid || undefined,
+    ga_client_id: cid || undefined,
     user_data: phoneE164 ? { phone_number: phoneE164 } : undefined,
   });
+
+  try {
+    if (typeof window.clarity === 'function') {
+      if (uid) window.clarity('set', 'visitor_id', uid);
+      window.clarity('set', 'lead_id', txId);
+    }
+  } catch { /* noop */ }
+
   try { dataLayer().push({ user_data: undefined }); } catch { /* noop */ }
 }
 
@@ -373,6 +477,7 @@ export function initAnalytics() {
   captureAttribution();
   /* section_view gửi CMS qua track() ở đây → tắt bộ đếm section riêng của tracker CMS (tránh bắn trùng) */
   initCmsTracker({ sections: false });
+  syncIdentityToDataLayer();
   track('attribution_ready', attribution());
   document.addEventListener('click', onClick, { capture: true, passive: true });
   document.addEventListener('focusin', onFocusIn, { capture: true, passive: true });

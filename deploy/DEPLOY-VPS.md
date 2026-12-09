@@ -90,6 +90,7 @@ Thêm 5 property dạng *Domain* trong Search Console (xác minh bằng bản gh
 | Việc | Lệnh (trên VPS, quyền root) |
 |---|---|
 | Phát hành code mới | `cd /var/www/nortonpark/src && git pull && npm ci && npm run build:release` |
+| Cấu hình Rever Lead Intake proxy | Tạo `/etc/nginx/snippets/nortonpark-rever-intake-key.conf` (`chmod 600`) chứa `proxy_set_header X-Intake-Key "<key>";` + `proxy_pass https://my.rever.vn/api/lead-distribution/public/lead/intake;`, cập nhật `/etc/nginx/sites-available/nortonpark` từ `deploy/nginx-nortonpark.conf` rồi `nginx -t && systemctl reload nginx` |
 | Chỉ một domain | `npm run build:release -- nortonparkhome.vn` |
 | Rollback một domain | `cd /var/www/nortonpark/sites/<domain> && ls releases && ln -sfn releases/<id> current.tmp && mv -T current.tmp current` |
 | Bản đang chạy | `curl -s https://canho-nortonpark.vn/cms-status.json` |

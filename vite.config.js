@@ -38,12 +38,44 @@ function siteContentPlugin(host) {
   };
 }
 
-export default defineConfig({
-  /* GTM đã có trình tải riêng (src/lib/analytics.js) nên không chèn snippet GTM */
-  plugins: [react(), tailwindcss(), siteContentPlugin(siteHost(siteUrl)), cmsHeadPlugin(cms, { gtm: false, nonce: '__CSP_NONCE__', host: hostOf(siteUrl), fallback: {}, omit: ['gtmId', 'googleVerification'] })],
-  /* ngày build — dùng cho dateModified / article:modified_time / sitemap lastmod */
-  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
+export default defineConfig(({ mode }) => {
+  const rootDir = fileURLToPath(new URL('.', import.meta.url));
+  const env = { ...loadEnv(mode, rootDir, ''), ...process.env };
+  // Biến server-only (KHÔNG có tiền tố VITE_) để chỉ Vite dev proxy ở Node đọc, không bundle ra trình duyệt
+  const reverIntakeUrl =
+    env.REVER_INTAKE_URL ||
+    'https://my.rever.vn/api/lead-distribution/public/lead/intake';
+  const reverIntakeKey = (env.REVER_INTAKE_KEY || '').trim();
+  let reverOrigin = 'https://my.rever.vn';
+  let reverPath = '/api/lead-distribution/public/lead/intake';
+  try {
+    const parsed = new URL(reverIntakeUrl);
+    reverOrigin = parsed.origin;
+    reverPath = parsed.pathname + parsed.search;
+  } catch {
+    // fallback mặc định
+  }
+
+  return {
+    /* GTM đã có trình tải riêng (src/lib/analytics.js) nên không chèn snippet GTM */
+    plugins: [react(), tailwindcss(), siteContentPlugin(siteHost(siteUrl)), cmsHeadPlugin(cms, { gtm: false, nonce: '__CSP_NONCE__', host: hostOf(siteUrl), fallback: {}, omit: ['gtmId', 'googleVerification'] })],
+    /* ngày build — dùng cho dateModified / article:modified_time / sitemap lastmod */
+    define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
+    server: {
+      proxy: {
+        '/__rever_intake': {
+          target: reverOrigin,
+          changeOrigin: true,
+          rewrite: () => reverPath,
+          headers: {
+            Origin: siteUrl || env.CMS_SITE_URL || 'https://canho-nortonpark.vn',
+            ...(reverIntakeKey ? { 'X-Intake-Key': reverIntakeKey } : {}),
+          },
+        },
+      },
+    },
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+  };
 });

@@ -21,7 +21,7 @@ hostname, bỏ mọi ID của Palm River.
 
   | Domain | GTM | GA4 (property) | Container |
   | --- | --- | --- | --- |
-  | `canho-nortonpark.vn` | GTM-W6NG6NDX | G-1NKT0S2MY2 (564490217) | **Version 2 (08/12): đã có tag sự kiện** |
+  | `canho-nortonpark.vn` | GTM-P6JHRJ83 (account ldp-rever, tạo 09/12 thay GTM-W6NG6NDX) | G-1NKT0S2MY2 (564490217) | **Version 3 (09/12): 10 tag sự kiện + generate_lead có lead_id, lead_ga_client_id, lead_ga_session_id, visitor_id** — import từ `deploy/gtm-canho-nortonpark-vn.json` |
   | `nortonpark-binhduong.vn` | GTM-PJJ2DRLT | G-7EHH3Y05HJ (564428275) | Version 1 (chỉ tag GA mặc định) |
   | `nortonparkhome.vn` | GTM-54Q77G48 | G-Z99J4TY20H (564500263) | Version 1 |
   | `nortonparkliving.vn` | GTM-5RMRFCB5 | G-YT0EZ82974 (564428276) | Version 1 |
@@ -36,7 +36,7 @@ hostname, bỏ mọi ID của Palm River.
   2. Mở tag sẵn có "Google Analytics G-…" → Configuration settings → thêm `send_page_view = false` và `traffic_type = {{DLV - traffic_type}}`.
      Như vậy `page_view` chỉ đi qua tag "GA4 event - page_view" (sự kiện `virtual_page_view`); đã kiểm tra: mỗi lần tải trang có đúng 1 `page_view`.
   3. Publish. Trong GA4 → stream → Enhanced measurement: tắt **Scrolls** và **Page changes based on browser history events**.
-- `VITE_GTM_ID` trong `sites/canho-nortonpark.vn/site.env` đã điền `GTM-W6NG6NDX`. 4 domain còn lại vẫn để dạng chú thích (bản live có GTM là nhờ CMS head hoặc site.env trên VPS); cần điền trước lần build tới.
+- `VITE_GTM_ID` trong `sites/canho-nortonpark.vn/site.env` đã điền `GTM-P6JHRJ83` (container cũ GTM-W6NG6NDX không còn ai có quyền sửa). 4 domain còn lại vẫn để dạng chú thích (bản live có GTM là nhờ CMS head hoặc site.env trên VPS); cần điền trước lần build tới.
 - **Chưa có Google Ads** → `CONST - Google Ads ID` = `AW-XXXXXXXXXX`, 4 tag Ads ở trạng thái **Paused**. Clarity: Paused, ID trống.
 - Dashboard CMS (Supabase `collect`) vẫn nhận sự kiện như cũ (xem mục CMS bên dưới).
 - **Dữ liệu thử trong CMS (Supabase, mục head)**: `ga4Id = G-ALLNORT123` (mọi domain), `gtmId = GTM-HOME1234`

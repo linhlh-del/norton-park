@@ -184,6 +184,66 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameter",
+                    "value": "lead_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - lead_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "lead_ga_client_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - ga_client_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "lead_ga_session_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - ga_session_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "visitor_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - visitor_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
                     "value": "form_type"
                   },
                   {
@@ -1639,7 +1699,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-1NKT0S2MY2"
                   }
                 ]
               },
@@ -1654,7 +1714,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-1NKT0S2MY2"
                   }
                 ]
               },
@@ -1669,7 +1729,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-7EHH3Y05HJ"
                   }
                 ]
               },
@@ -1684,7 +1744,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-7EHH3Y05HJ"
                   }
                 ]
               },
@@ -1699,7 +1759,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-Z99J4TY20H"
                   }
                 ]
               },
@@ -1714,7 +1774,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-Z99J4TY20H"
                   }
                 ]
               },
@@ -1729,7 +1789,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-YT0EZ82974"
                   }
                 ]
               },
@@ -1744,7 +1804,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-YT0EZ82974"
                   }
                 ]
               },
@@ -1759,7 +1819,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-FB3BTC9GQF"
                   }
                 ]
               },
@@ -1774,7 +1834,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "value",
-                    "value": "G-XXXXXXXXXX"
+                    "value": "G-FB3BTC9GQF"
                   }
                 ]
               }
@@ -2341,6 +2401,102 @@
           }
         ],
         "notes": "Khớp contentGroupOf() trong src/lib/analytics.js (code cũng đẩy content_group trong virtual_page_view). Trang chủ đề, bảng tính giá, 404 → Khác."
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "222",
+        "name": "DLV - lead_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "lead_id"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "223",
+        "name": "DLV - ga_client_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "ga_client_id"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "224",
+        "name": "DLV - ga_session_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "ga_session_id"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "225",
+        "name": "DLV - visitor_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "visitor_id"
+          }
+        ]
       }
     ],
     "builtInVariable": [

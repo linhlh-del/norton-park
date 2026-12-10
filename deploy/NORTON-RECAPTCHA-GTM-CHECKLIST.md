@@ -60,7 +60,8 @@ Sau khi bước 4 xong và gửi thử 1 lead thành công trên mỗi domain:
 GA4 property 564490217 → Admin → Events → bấm ngôi sao ở `generate_lead` (sự kiện chỉ hiện khi đã có dữ liệu, thường sau vài giờ).
 
 ## Chưa làm / để sau
-- 4 domain còn lại (binhduong, home, living, residences) vẫn dùng container GTM riêng như cũ. Muốn chuyển sang GTM-P6JHRJ83 thì điền `VITE_GTM_ID=GTM-P6JHRJ83` vào `sites/<domain>/site.env` rồi build lại (container đã có sẵn bảng GA4 ID theo hostname cho cả 5 domain).
+- 11/12: cả 5 domain đã chuyển sang GTM-P6JHRJ83 trong `site.env` → cần push + build lại VPS cho 4 domain binhduong, home, living, residences.
+- nginx VPS chưa cập nhật: `POST /__rever_intake` vẫn proxy sang Rever (phải trả 410) → làm bước 4 phần nginx.
 - Nếu ai điền GTM ID trong CMS (head.gtmId), giá trị đó ghi đè `site.env`.
 - Repo Worker `be/norton-park-lead-worker` chỉ là git cục bộ (chưa có remote).
 

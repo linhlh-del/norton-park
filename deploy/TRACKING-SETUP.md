@@ -36,7 +36,7 @@ hostname, bỏ mọi ID của Palm River.
   2. Mở tag sẵn có "Google Analytics G-…" → Configuration settings → thêm `send_page_view = false` và `traffic_type = {{DLV - traffic_type}}`.
      Như vậy `page_view` chỉ đi qua tag "GA4 event - page_view" (sự kiện `virtual_page_view`); đã kiểm tra: mỗi lần tải trang có đúng 1 `page_view`.
   3. Publish. Trong GA4 → stream → Enhanced measurement: tắt **Scrolls** và **Page changes based on browser history events**.
-- `VITE_GTM_ID` trong `sites/canho-nortonpark.vn/site.env` đã điền `GTM-P6JHRJ83` (container cũ GTM-W6NG6NDX không còn ai có quyền sửa). 4 domain còn lại vẫn để dạng chú thích (bản live có GTM là nhờ CMS head hoặc site.env trên VPS); cần điền trước lần build tới.
+- `VITE_GTM_ID` của **cả 5** `sites/<domain>/site.env` = `GTM-P6JHRJ83` (11/12/2026). Container chọn GA4 ID theo hostname. Container riêng cũ của 4 domain (PJJ2DRLT, 54Q77G48, 5RMRFCB5, N3PVVXFS) không có tag event GA4 nên trước đây GA4 các domain đó chỉ có page_view. Google tag G-1NKT0S2MY2 đã bị Google gộp thành container GTM-W6NG6NDX → 10 tag event trong W6NG6NDX đã PAUSE để không gửi trùng (sửa được qua GA4 Admin → Data streams → Configure tag settings).
 - **Chưa có Google Ads** → `CONST - Google Ads ID` = `AW-XXXXXXXXXX`, 4 tag Ads ở trạng thái **Paused**. Clarity: Paused, ID trống.
 - Dashboard CMS (Supabase `collect`) vẫn nhận sự kiện như cũ (xem mục CMS bên dưới).
 - **Dữ liệu thử trong CMS (Supabase, mục head)**: `ga4Id = G-ALLNORT123` (mọi domain), `gtmId = GTM-HOME1234`

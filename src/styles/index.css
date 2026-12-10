@@ -414,6 +414,8 @@ html.np-snap #position { height: var(--np-screen); }
   main .lead { font-size: 0.9375rem; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
+.grecaptcha-badge { visibility: hidden !important; }
+
 /* bottom-sheet (dialog) trượt lên từ đáy */
 dialog.np-sheet[open] { animation: np-sheet-up 0.32s var(--ease-soft); }
 @keyframes np-sheet-up { from { transform: translateY(100%); } }

@@ -68,6 +68,7 @@ export default function LeadVerification({ onVerified }) {
       <div className="relative overflow-hidden" style={{ width: WIDGET_W * scale, height: WIDGET_H * scale }}>
         <div ref={host} style={{ width: WIDGET_W, height: WIDGET_H, transform: `scale(${scale})`, transformOrigin: '0 0' }} />
       </div>
+      <p className="m-0 mt-1.5 text-xs">{t('form.recaptchaNotice')}</p>
       {(error || !checkboxKey) && (
         <p role="status" className="m-0 mt-1.5 flex flex-wrap items-center gap-2 text-sm text-[#b3412e]">
           {t('form.err.captcha')}

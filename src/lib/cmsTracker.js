@@ -1,3 +1,6 @@
+import { isNoTrack } from './noTrack.js';
+export { isNoTrack } from './noTrack.js';
+
 /* ============================================================
    TRACKER ANALYTICS CHO CMS (dashboard realtime) — gửi về Supabase Edge Function `collect`.
    - Không gửi dữ liệu cá nhân: chỉ id ngẫu nhiên của trình duyệt (visitor) và phiên (30 phút không hoạt động).
@@ -18,15 +21,6 @@ let timer = 0;
 const rand = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
 const read = (s, k) => { try { return s.getItem(k); } catch { return null; } };
 const write = (s, k, v) => { try { s.setItem(k, v); } catch { /* chế độ riêng tư */ } };
-
-/** Máy nội bộ: mở site với ?no_track=1 (lưu localStorage), gỡ bằng ?no_track=0 */
-export function isNoTrack() {
-  if (typeof window === 'undefined') return false;
-  const q = new URLSearchParams(location.search).get('no_track');
-  if (q === '1') write(localStorage, 'no_track', '1');
-  if (q === '0') { try { localStorage.removeItem('no_track'); } catch { /* bị chặn */ } }
-  return read(localStorage, 'no_track') === '1';
-}
 
 /* kênh truy cập từ UTM / click id / referrer (khớp cột channel trong Supabase) */
 function channelOf(q, ref) {

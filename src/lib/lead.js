@@ -36,7 +36,7 @@ async function sendToWorker(workerPayload) {
       signal: controller.signal,
     });
     const out = await res.json().catch(() => null);
-    if (!res.ok || !out?.success) {
+    if (!res.ok || out?.success !== true || out.recaptcha_verified !== true) {
       return {
         ok: false,
         errorMessage: out?.error || 'Gửi thông tin không thành công, vui lòng thử lại.',
@@ -85,17 +85,18 @@ export async function submitLead(payload, formId = 'unknown', checkboxToken = ''
   };
 
   if (!ENDPOINT) {
-    console.info('[lead] Chưa cấu hình VITE_LEAD_ENDPOINT — dữ liệu:', body);
-    pendingLead = undefined;
-    return { ok: true };
+    throw new Error('Form chưa sẵn sàng, vui lòng gọi hotline.');
   }
 
   /* token reCAPTCHA chỉ gửi Worker, không lưu Sheet / Rever */
   const recaptchaToken = await getRecaptchaToken();
+  if (!recaptchaToken?.trim() || !checkboxToken?.trim()) {
+    throw new Error('Chưa xác thực được, vui lòng tích lại ô xác thực và thử lại.');
+  }
   const workerResult = await sendToWorker({
     ...body,
-    recaptcha_token: recaptchaToken || '',
-    recaptcha_checkbox_token: checkboxToken || '',
+    recaptcha_token: recaptchaToken,
+    recaptcha_checkbox_token: checkboxToken,
   });
   if (!workerResult.ok) {
     throw new Error(workerResult.errorMessage || 'Gửi thông tin không thành công, vui lòng thử lại.');

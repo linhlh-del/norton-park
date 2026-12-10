@@ -1,3 +1,4 @@
+import { isNoTrack } from '../src/lib/noTrack.js';
 /* ============================================================
    THẺ HEAD TỪ CMS — dùng trong vite.config.js (transformIndexHtml) lúc build.
    File này giống hệt nhau ở mọi landing page (norton-park, sensa-park-new, qtopia-landing) — sửa thì chép sang cả 3.
@@ -108,7 +109,7 @@ export function headHtml(rawHead, { gtm = false, nonce = '' } = {}) {
   /* GA4 + Google Ads dùng chung gtag.js */
   const gtagIds = [h.ga4Id, h.googleAdsId].filter(Boolean);
   if (gtagIds.length) {
-    head.push(`<script${n}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${id}');`).join('')}(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gtagIds[0]}';document.head.appendChild(s);})();</script>`);
+    head.push(`<script${n}>if (!(${isNoTrack.toString()})()) { window.dataLayer=window.dataLayer||[];window.gtag=function gtag(){dataLayer.push(arguments);};gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${id}');`).join('')}(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${gtagIds[0]}';document.head.appendChild(s);})(); }</script>`);
   }
 
   if (h.fbPixelId) {

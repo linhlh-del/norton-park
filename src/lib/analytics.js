@@ -16,7 +16,7 @@
      generate_lead      CHỈ khi endpoint lead trả thành công   { form_type, apartment_type, lead_source, transaction_id, user_data }
      web_vitals         LCP / INP / CLS người dùng thật        { metric_name, metric_value, metric_rating, metric_id }
      attribution_ready  nguồn first/last touch (giữ từ bản cũ, GTM có thể bỏ qua)
-   ?no_track=1 → đánh dấu máy nội bộ (traffic_type=internal, CMS không ghi); ?no_track=0 → gỡ.
+   ?no_track=1 tắt GTM và CMS trên trình duyệt này. ?no_track=0 bật lại.
    ============================================================ */
 
 import { cmsPageView, cmsTrack, initCmsTracker, isNoTrack } from './cmsTracker';
@@ -26,7 +26,6 @@ const GTM_ID = import.meta.env?.VITE_GTM_ID || '';
 
 const FIRST_KEY = 'np_first_touch';
 const LAST_KEY = 'np_last_touch';
-const NO_TRACK_KEY = 'no_track';
 const TTL = 90 * 24 * 3600 * 1000; // first-touch giữ 90 ngày (bằng cửa sổ chuyển đổi mặc định của GA4)
 const SECTION_DWELL_MS = 1000;
 
@@ -58,7 +57,7 @@ const CMS_MAP = {
 
 /** Đẩy sự kiện vào dataLayer (GTM đọc) và dashboard CMS. Tên sự kiện theo chuẩn GA4: chữ thường, gạch dưới. Không bao giờ ném lỗi. */
 export function track(event, params = {}) {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || isNoTrack()) return;
   try {
     dataLayer().push({ event, ...params });
     const map = CMS_MAP[event];
@@ -73,16 +72,6 @@ const store = {
   get(k, s = localStorage) { try { return JSON.parse(s.getItem(k)); } catch { return null; } },
   set(k, v, s = localStorage) { try { s.setItem(k, JSON.stringify(v)); } catch { /* chế độ riêng tư / bị chặn */ } },
 };
-
-/* ---------- traffic nội bộ: ?no_track=1 (lưu localStorage) → traffic_type=internal trước mọi sự kiện ---------- */
-function markInternalTraffic() {
-  try {
-    const q = new URLSearchParams(location.search).get(NO_TRACK_KEY);
-    if (q === '1') localStorage.setItem(NO_TRACK_KEY, '1');
-    if (q === '0') localStorage.removeItem(NO_TRACK_KEY);
-  } catch { /* bị chặn localStorage */ }
-  if (isNoTrack()) dataLayer().push({ traffic_type: 'internal' });
-}
 
 /* ---------- nguồn truy cập ---------- */
 /** Xác định nguồn của lượt truy cập hiện tại */
@@ -517,7 +506,7 @@ export function pushGenerateLead({ formType, apartmentType, leadId, visitorId, s
 
 /* ---------- GTM ---------- */
 function loadGtm() {
-  if (!GTM_ID || document.getElementById('gtm-js')) return;
+  if (!GTM_ID || isNoTrack() || document.getElementById('gtm-js')) return;
   dataLayer().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const s = document.createElement('script');
   s.id = 'gtm-js';
@@ -537,7 +526,7 @@ let started = false;
 export function initAnalytics() {
   if (typeof window === 'undefined' || started) return;
   started = true;
-  markInternalTraffic();
+  if (isNoTrack()) return;
   captureAttribution();
   /* section_view gửi CMS qua track() ở đây → tắt bộ đếm section riêng của tracker CMS (tránh bắn trùng) */
   initCmsTracker({ sections: false });

@@ -1,10 +1,16 @@
 import { useState } from 'react';
-import { Link, useSite, useT } from '@/i18n';
+import { Link, useLang, useSite, useT } from '@/i18n';
+import { newsArticles } from '@/seo/site-meta';
 import Media from '@/components/ui/Media';
 
 export default function News() {
   const t = useT();
-  const { newsCategories, posts } = useSite();
+  const { newsCategories, posts: press } = useSite();
+  const local = useLang() === 'vi' ? newsArticles : [];
+  const posts = [...local.map((a) => ({
+    title: a.title, cat: a.cat, image: a.image_url, body: a.excerpt,
+    date: a.published_at.split('-').reverse().join('/'), src: 'Rever', path: a.path,
+  })), ...press];
   const ALL = newsCategories[0];
   const [catIdx, setCatIdx] = useState(0);
   const cat = newsCategories[catIdx];
@@ -74,9 +80,9 @@ export default function News() {
                     <span className="eyebrow text-xs text-ink-soft">{p.date}</span>
                   </div>
                   <p className="eyebrow text-xs text-hoadau">{p.src}</p>
-                  <h3 className="heading-3">{p.title}</h3>
+                  <h3 className="heading-3">{p.path ? <Link to={p.path}>{p.title}</Link> : p.title}</h3>
                   <p className="m-0 leading-relaxed text-ink-soft">{p.body}</p>
-                  <a href="#list" className="inline-flex min-h-11 items-center font-sub text-xs font-semibold uppercase tracking-[0.16em] no-underline">{t('np.readOn', { src: p.src })}</a>
+                  <a href={p.path || "#list"} className="inline-flex min-h-11 items-center font-sub text-xs font-semibold uppercase tracking-[0.16em] no-underline">{p.path ? 'Đọc bài viết' : t('np.readOn', { src: p.src })}</a>
                 </article>
               ))}
             </div>

@@ -17,7 +17,7 @@ function LangSwitch({ className = '' }) {
   return (
     <div role="group" aria-label={t('nav.lang')} className={`font-sub text-xs tracking-[0.12em] ${className}`}>
       {LANGS.map((l) => (
-        <RRLink key={l} to={localizePath(base, l) + search + hash} hrefLang={l} lang={l} aria-current={lang === l ? 'true' : undefined}
+        <RRLink key={l} to={localizePath(l === 'en' && base.startsWith('/tin-tuc/') ? '/tin-tuc' : base, l) + search + hash} hrefLang={l} lang={l} aria-current={lang === l ? 'true' : undefined}
           className={`grid size-11 place-items-center uppercase no-underline ${lang === l ? 'text-on-dark underline underline-offset-4' : 'text-on-dark-soft hover:text-on-dark'}`}>
           {l}
         </RRLink>

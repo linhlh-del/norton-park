@@ -9,6 +9,7 @@
    - subtitle (menu / section) ≤ 70 ký tự; summary (section) ≤ 160 ký tự — dùng cho JSON-LD WebPageElement,
      thuộc tính title của liên kết menu và llms.txt.
    ============================================================ */
+import articles from '../data/newsArticles.json';
 import { cmsSeo } from '@/cms/content';
 
 /* Tên miền chính thức — PHẢI trùng tên miền thật khi deploy (canonical, sitemap, og:url đều dựa vào đây).
@@ -317,6 +318,14 @@ export const pages = {
     },
   },
 };
+
+export const newsArticles = SITE_URL === 'https://canho-nortonpark.vn' ? articles : [];
+for (const article of newsArticles) {
+  pages[article.path] = {
+    title: article.seoTitle, description: article.excerpt, breadcrumb: article.title,
+    ogImage: article.image_url, priority: 0.7, changefreq: 'monthly', viOnly: true,
+  };
+}
 
 /* bản gốc trước khi áp CMS — CMS hiển thị làm giá trị mặc định */
 export const pageDefaults = JSON.parse(JSON.stringify(pages));

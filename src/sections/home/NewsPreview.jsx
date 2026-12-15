@@ -1,4 +1,5 @@
-import { Link, useSite, useT } from '@/i18n';
+import { Link, useLang, useSite, useT } from '@/i18n';
+import { newsArticles } from '@/seo/site-meta';
 import Media from '@/components/ui/Media';
 import { CarouselDots, CarouselNav } from '@/components/ui/CarouselControls';
 import KeywordHeading from '@/components/ui/KeywordHeading';
@@ -15,7 +16,11 @@ const darkMedia = { '--media-bg': 'var(--color-pine-deep)', '--media-ink': 'rgb(
 /* Tin tức trang chủ: carousel thẻ bài báo (1 thẻ trên điện thoại, 2 trên máy tính bảng, 3 trên máy tính) */
 export default function NewsPreview() {
   const t = useT();
-  const { homeNews } = useSite();
+  const { homeNews: press } = useSite();
+  const homeNews = useLang() === 'vi' ? [
+    ...newsArticles.map((a) => ({ ...a, src: 'Rever', image: a.image_url, alt: a.title, url: a.path })),
+    ...press,
+  ] : press;
   const c = useCarousel();
   return (
     <section id="news" className="bg-pine py-section text-on-dark" aria-roledescription="carousel" aria-label={t('news.aria')}>

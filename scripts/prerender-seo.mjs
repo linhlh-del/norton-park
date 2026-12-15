@@ -75,7 +75,7 @@ const fileOf = (url) => (url === '/' ? 'index.html' : `${url.slice(1)}/index.htm
 
 console.log('Prerender:');
 for (const lang of ['vi', 'en']) {
-  for (const r of routes) write(fileOf(urlOf(r, lang)), page(r, lang));
+  for (const r of routes.filter((path) => lang === 'vi' || !pages[path].viOnly)) write(fileOf(urlOf(r, lang)), page(r, lang));
   for (const r of Object.keys(ssr.hiddenPages)) write(fileOf(urlOf(r, lang)), page(r, lang)); // noindex, không vào sitemap
 }
 write('404.html', page('/404'));
@@ -85,10 +85,10 @@ write('en/404.html', page('/404', 'en'));
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['vi', 'en'].flatMap((lang) => indexedRoutes.map((r) => `  <url>
+${['vi', 'en'].flatMap((lang) => indexedRoutes.filter((r) => lang === 'vi' || !pages[r].viOnly).map((r) => `  <url>
     <loc>${langUrl(r, lang)}</loc>
     <xhtml:link rel="alternate" hreflang="vi" href="${langUrl(r, 'vi')}" />
-    <xhtml:link rel="alternate" hreflang="en" href="${langUrl(r, 'en')}" />
+    ${pages[r].viOnly ? '' : `<xhtml:link rel="alternate" hreflang="en" href="${langUrl(r, 'en')}" />`}
     <xhtml:link rel="alternate" hreflang="x-default" href="${langUrl(r, 'vi')}" />
     <lastmod>${today}</lastmod>
     <changefreq>${pages[r].changefreq}</changefreq>
@@ -123,7 +123,7 @@ ${sections.map((s) => `- [${s.subtitle}](${absUrl('/')}#${s.id}): ${s.summary}`)
 ${faq.map((f) => `- **${f.q}** ${f.a}`).join('\n')}
 
 ## English
-${indexedRoutes.map((r) => `- [${ssr.pageMeta(pages[r], 'en').breadcrumb}](${langUrl(r, 'en')}): ${ssr.pageMeta(pages[r], 'en').description}`).join('\n')}
+${indexedRoutes.filter((r) => !pages[r].viOnly).map((r) => `- [${ssr.pageMeta(pages[r], 'en').breadcrumb}](${langUrl(r, 'en')}): ${ssr.pageMeta(pages[r], 'en').description}`).join('\n')}
 
 ## Cho AI agent
 - [Danh mục tài nguyên agent (ARD)](${ardUrl})
@@ -206,7 +206,7 @@ write('cms-schema.json', JSON.stringify(ssr.buildCmsSchema({ domains: cmsDomains
   const file = join(dist, 'cms-status.json');
   let status = {};
   try { status = JSON.parse(readFileSync(file, 'utf8')); } catch { /* build không qua fetch-cms */ }
-  const total = ['vi', 'en'].length * routes.length;
+  const total = routes.length + routes.filter((r) => !pages[r].viOnly).length;
   write('cms-status.json', JSON.stringify({ ...status, prerender: { ok: true, pages: total, total, engine: 'react-ssr' } }, null, 2));
 }
 

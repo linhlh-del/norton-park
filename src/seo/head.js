@@ -23,10 +23,10 @@ export function headFor(path, lang = 'vi') {
   const meta = [
     ['name', 'description', p.description],
     ['name', 'robots', p.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'],
-    ['property', 'og:type', 'website'],
+    ['property', 'og:type', page?.viOnly ? 'article' : 'website'],
     ['property', 'og:site_name', SITE.name],
     ['property', 'og:locale', LANG_META[lang].locale],
-    page && ['property', 'og:locale:alternate', LANG_META[other].locale],
+    page && !page.viOnly && ['property', 'og:locale:alternate', LANG_META[other].locale],
     ['property', 'og:title', p.ogTitle || p.title],
     ['property', 'og:description', p.ogDescription || p.description],
     page && ['property', 'article:modified_time', `${MODIFIED}T00:00:00+07:00`],
@@ -53,7 +53,8 @@ export function headFor(path, lang = 'vi') {
     { tag: 'link', key: 'alternate-x', attrs: { rel: 'alternate', hreflang: 'x-default', href: langUrl(path, 'vi') } },
   ] : [];
 
-  return { title: p.title, lang, tags: [...meta, ...links], jsonld: page ? structuredData(path, lang) : null };
+  const pageLinks = page?.viOnly ? links.filter((link) => link.key !== 'alternate-en') : links;
+  return { title: p.title, lang, tags: [...meta, ...pageLinks], jsonld: page ? structuredData(path, lang) : null };
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

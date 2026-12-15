@@ -6,7 +6,8 @@ import News from '@/pages/News';
 import NotFound from '@/pages/NotFound';
 import ThankYou from '@/pages/ThankYou';
 import Topic from '@/pages/Topic';
-import { topicPaths } from '@/seo/site-meta';
+import NewsArticle from '@/pages/NewsArticle';
+import { newsArticles, topicPaths } from '@/seo/site-meta';
 import { SECTION_PATHS } from '@/lib/sections';
 
 /* bật sớm hành vi React Router v7 (tắt cảnh báo console, nâng cấp sau không đổi gì) */
@@ -31,7 +32,12 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="en" element={<Layout />}>{pages}</Route>
-      <Route element={<Layout />}>{pages}</Route>
+      <Route element={<Layout />}>
+        {pages}
+        {newsArticles.map((article) => (
+          <Route key={article.id} path={article.path} element={<NewsArticle article={article} />} />
+        ))}
+      </Route>
     </Routes>
   );
 }

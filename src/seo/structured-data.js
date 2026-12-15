@@ -1,5 +1,5 @@
 import { getSite } from '@/i18n';
-import { LANG_META, SITE, SITE_URL, absUrl, langUrl, pageMeta, pages, sectionsOf } from './site-meta';
+import { newsArticles, LANG_META, SITE, SITE_URL, absUrl, langUrl, pageMeta, pages, sectionsOf } from './site-meta';
 import { MODIFIED } from './build-date';
 import { fullFaq } from '@/data/details';
 
@@ -210,11 +210,21 @@ const perPage = {
       ...webPage('/tin-tuc', lang, 'CollectionPage'),
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: getSite(lang).posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title })),
+        itemListElement: [...(lang === 'vi' ? newsArticles : []), ...getSite(lang).posts].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title })),
       },
     },
   ],
 };
+
+for (const article of newsArticles) {
+  perPage[article.path] = (lang) => [{
+    ...webPage(article.path, lang, 'NewsArticle'),
+    headline: article.title,
+    datePublished: article.published_at,
+    image: absUrl(article.image_url),
+    author: { '@type': 'Organization', name: 'Rever' },
+  }];
+}
 
 /* bỏ khoá undefined để JSON gọn và hợp lệ */
 const clean = (v) => JSON.parse(JSON.stringify(v));

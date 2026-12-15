@@ -1,29 +1,41 @@
-import { Link } from '@/i18n';
+import DetailLayout from '@/components/layout/DetailLayout';
 
 export default function NewsArticle({ article }) {
+  const [intro, ...body] = article.content;
+  const meta = (
+    <p className="m-0 text-sm text-stone">
+      <time dateTime={article.published_at}>{article.published_at.split('-').reverse().join('/')}</time> · {article.reading_time}
+    </p>
+  );
   return (
-    <article className="bg-cream px-5 py-16 text-ink">
-      <div className="mx-auto max-w-5xl">
-        <Link className="eyebrow text-bronze-deep" to="/tin-tuc">← Tin tức Norton Park</Link>
-        <h1 className="heading-1 mt-6 text-balance">{article.title}</h1>
-        <p className="mt-5 text-sm text-ink-soft">
-          {article.tag} · <time dateTime={article.published_at}>{article.published_at.split('-').reverse().join('/')}</time> · {article.reading_time}
-        </p>
-        <div className="mx-auto mt-10 max-w-3xl space-y-6 text-lg leading-relaxed">
-          {article.content.map((block, i) => {
-            if (block.type === 'img') {
-              const section = article.content.slice(0, i).findLast((item) => item.type === 'h2');
-              return <img key={block.src} src={block.src} alt={section?.text || article.title}
-                loading={i > 1 ? 'lazy' : 'eager'} className="my-9 h-auto w-full rounded-card" />;
-            }
-            if (block.type === 'h2') return <h2 key={i} className="heading-3 pt-6">{block.text}</h2>;
-            if (block.type === 'h3') return <h3 key={i} className="text-xl font-semibold">{block.text}</h3>;
-            if (block.href) return <p key={i}><a className="underline" href={block.href}>{block.text}</a></p>;
-            return <p key={i}>{block.text}</p>;
-          })}
-          <Link className="btn btn-solid" to="/dang-ky">{article.cta}</Link>
+    <DetailLayout path={article.path} title={article.title} intro={[intro.text]} meta={meta}
+      parent={{ to: '/tin-tuc', label: 'Tin tức' }} breadcrumb={article.tag}>
+      <article className="bg-ivory py-[clamp(3rem,9svh,6rem)]">
+        <div className="container-site">
+          <div className="max-w-5xl space-y-6 text-[17px] leading-relaxed">
+            {body.map((block, i) => {
+              if (block.type === 'img') {
+                const section = body.slice(0, i).findLast((item) => item.type === 'h2');
+                return <img key={block.src} src={block.src} alt={section?.text || article.title}
+                  loading={i ? 'lazy' : 'eager'} className="h-auto w-full rounded-card" />;
+              }
+              if (block.type === 'h2') return <h2 key={i} className="heading-3 pt-6">{block.text}</h2>;
+              if (block.type === 'h3') return <h3 key={i} className="text-xl font-semibold">{block.text}</h3>;
+              return <p key={i}>{block.text}</p>;
+            })}
+            <section aria-labelledby="sources" className="border-t border-line-strong pt-8">
+              <h2 id="sources" className="heading-3">Nguồn tham khảo</h2>
+              <ul className="mt-5 list-disc space-y-4 pl-5 text-base">
+                {article.sources.map(({ href, text }) => (
+                  <li key={href}><a className="underline underline-offset-4" href={href}
+                    target="_blank" rel="noopener noreferrer">{text}</a></li>
+                ))}
+              </ul>
+            </section>
+            <a className="btn btn-solid" href="#register">{article.cta}</a>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </DetailLayout>
   );
 }

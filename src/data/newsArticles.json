@@ -120,7 +120,17 @@
     "seoTitle": "Quốc lộ 13 và Metro số 2: Động lực mới cho bất động sản Bình Dương",
     "cta": "Đăng ký tư vấn",
     "path": "/tin-tuc/quoc-lo-13-metro-so-2-bat-dong-san-binh-duong",
-    "cat": "Hạ tầng khu vực"
+    "cat": "Hạ tầng khu vực",
+    "sources": [
+      {
+        "text": "Cổng thông tin điện tử Đảng Cộng sản Việt Nam – Tiến độ mở rộng Quốc lộ 13 tại Bình Dương (03/12/2026)",
+        "href": "https://dangcongsan.vn/boxaydung/tin-tuc-hoat-dong/binh-duong-quoc-lo-13-thay-doi-dien-mao-nha-thau-tang-toc-thi-cong-nhung-hang-muc-cuoi.html"
+      },
+      {
+        "text": "Vietnam.vn – Kết quả kiểm kê đất cho hai tuyến metro ở Bình Dương (09/12/2026)",
+        "href": "https://www.vietnam.vn/tp-hcm-hai-tuyen-metro-o-binh-duong-kiem-ke-dat-dat-97-99"
+      }
+    ]
   },
   {
     "id": "thi-truong-can-ho-binh-duong-2026-nhu-cau-chuyen-gia",
@@ -274,30 +284,25 @@
       {
         "type": "p",
         "text": "Kết nối cùng Rever để nhận phân tích thị trường căn hộ khu vực Bình Dương, tham khảo tiềm năng khai thác cho thuê và lựa chọn phương án sở hữu Norton Park phù hợp với kế hoạch tài chính của bạn."
-      },
-      {
-        "type": "h2",
-        "text": "Nguồn tham khảo"
-      },
-      {
-        "type": "p",
-        "text": "Cushman & Wakefield – Báo cáo thị trường bất động sản quý III/2026",
-        "href": "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/hcmc-full-q3-2026-vn.pdf?rev=16aee817273b48a881e62134c6d68245"
-      },
-      {
-        "type": "p",
-        "text": "VnExpress – Chiến lược thu hút FDI công nghệ cao tại VSIP (16/03/2026)",
-        "href": "https://vnexpress.net/chien-luoc-thu-hut-fdi-cong-nghe-cao-tai-vsip-5046372.html"
-      },
-      {
-        "type": "p",
-        "text": "Nhịp Cầu Đầu Tư – Nguồn cung nâng hạng, giá căn hộ phía Bắc TP.HCM thiết lập mặt bằng mới",
-        "href": "https://e.nhipcaudautu.vn/bat-dong-san/nguon-cung-nang-hang-gia-can-ho-phia-bac-tphcm-thiet-lap-mat-bang-moi-3365879/"
       }
     ],
     "seoTitle": "Thị trường căn hộ Bình Dương 2026: Sức cầu từ chuyên gia và doanh nghiệp FDI",
     "cta": "Nhận phân tích thị trường và tư vấn",
     "path": "/tin-tuc/thi-truong-can-ho-binh-duong-2026-nhu-cau-chuyen-gia",
-    "cat": "Thị trường & báo chí"
+    "cat": "Thị trường & báo chí",
+    "sources": [
+      {
+        "text": "Cushman & Wakefield – Báo cáo thị trường bất động sản quý III/2026",
+        "href": "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/hcmc-full-q3-2026-vn.pdf?rev=16aee817273b48a881e62134c6d68245"
+      },
+      {
+        "text": "VnExpress – Chiến lược thu hút FDI công nghệ cao tại VSIP (16/03/2026)",
+        "href": "https://vnexpress.net/chien-luoc-thu-hut-fdi-cong-nghe-cao-tai-vsip-5046372.html"
+      },
+      {
+        "text": "Nhịp Cầu Đầu Tư – Nguồn cung nâng hạng, giá căn hộ phía Bắc TP.HCM thiết lập mặt bằng mới",
+        "href": "https://e.nhipcaudautu.vn/bat-dong-san/nguon-cung-nang-hang-gia-can-ho-phia-bac-tphcm-thiet-lap-mat-bang-moi-3365879/"
+      }
+    ]
   }
 ]

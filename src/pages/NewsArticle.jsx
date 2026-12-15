@@ -12,7 +12,7 @@ export default function NewsArticle({ article }) {
       parent={{ to: '/tin-tuc', label: 'Tin tức' }} breadcrumb={article.tag}>
       <article className="bg-ivory py-[clamp(3rem,9svh,6rem)]">
         <div className="container-site">
-          <div className="max-w-5xl space-y-6 text-[17px] leading-relaxed">
+          <div className="space-y-6 text-[17px] leading-relaxed">
             {body.map((block, i) => {
               if (block.type === 'img') {
                 const section = body.slice(0, i).findLast((item) => item.type === 'h2');

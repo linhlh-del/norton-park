@@ -8,7 +8,7 @@ export default function NewsArticle({ article }) {
     </p>
   );
   return (
-    <DetailLayout path={article.path} title={article.title} intro={[intro.text]} meta={meta}
+    <DetailLayout fullWidthHeader path={article.path} title={article.title} intro={[intro.text]} meta={meta}
       parent={{ to: '/tin-tuc', label: 'Tin tức' }} breadcrumb={article.tag}>
       <article className="bg-ivory py-[clamp(3rem,9svh,6rem)]">
         <div className="container-site">

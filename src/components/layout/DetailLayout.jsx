@@ -2,7 +2,7 @@ import { Link, useLang, useT } from '@/i18n';
 import { pageMeta, pages, topicPaths } from '@/seo/site-meta';
 import Register from '@/sections/home/Register';
 
-export default function DetailLayout({ path, title, breadcrumb, parent, meta, intro, children }) {
+export default function DetailLayout({ path, title, breadcrumb, parent, meta, intro, fullWidthHeader = false, children }) {
   const t = useT();
   const lang = useLang();
   return (
@@ -20,9 +20,9 @@ export default function DetailLayout({ path, title, breadcrumb, parent, meta, in
             <span aria-current="page">{breadcrumb}</span>
           </nav>
           {meta}
-          <h1 className="heading-2 max-w-5xl">{title}</h1>
+          <h1 className={fullWidthHeader ? 'heading-2' : 'heading-2 max-w-5xl'}>{title}</h1>
           {intro.map((text) => (
-            <p key={text} className="m-0 max-w-3xl text-[17px] leading-relaxed text-stone">{text}</p>
+            <p key={text} className={`m-0 text-[17px] leading-relaxed text-stone${fullWidthHeader ? '' : ' max-w-3xl'}`}>{text}</p>
           ))}
         </div>
       </section>

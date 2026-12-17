@@ -16,7 +16,7 @@ export default function NewsArticle({ article }) {
             {body.map((block, i) => {
               if (block.type === 'img') {
                 const section = body.slice(0, i).findLast((item) => item.type === 'h2');
-                return <img key={block.src} src={block.src} alt={section?.text || article.title}
+                return <img key={block.src} src={block.src} alt={block.alt || section?.text || article.title}
                   loading={i ? 'lazy' : 'eager'} className="h-auto w-full rounded-card" />;
               }
               if (block.type === 'h2') return <h2 key={i} className="heading-3 pt-6">{block.text}</h2>;

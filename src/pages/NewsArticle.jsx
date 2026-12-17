@@ -8,20 +8,21 @@ export default function NewsArticle({ article }) {
     </p>
   );
   return (
-    <DetailLayout fullWidthHeader path={article.path} title={article.title} intro={[intro.text]} meta={meta}
+    <DetailLayout articleHeader path={article.path} title={article.title} intro={[intro.text]} meta={meta}
       parent={{ to: '/tin-tuc', label: 'Tin tức' }} breadcrumb={article.tag}>
       <article className="bg-ivory py-[clamp(3rem,9svh,6rem)]">
-        <div className="container-site">
+        <div className="container-site max-w-6xl">
           <div className="space-y-6 text-[17px] leading-relaxed">
             {body.map((block, i) => {
               if (block.type === 'img') {
                 const section = body.slice(0, i).findLast((item) => item.type === 'h2');
                 return <img key={block.src} src={block.src} alt={block.alt || section?.text || article.title}
-                  loading={i ? 'lazy' : 'eager'} className="h-auto w-full rounded-card" />;
+                  loading={i ? 'lazy' : 'eager'}
+                  className="mx-auto block h-auto max-h-[min(80svh,calc(var(--np-screen)-2rem))] w-auto max-w-full rounded-card object-contain" />;
               }
               if (block.type === 'h2') return <h2 key={i} className="heading-3 pt-6">{block.text}</h2>;
               if (block.type === 'h3') return <h3 key={i} className="text-xl font-semibold">{block.text}</h3>;
-              return <p key={i}>{block.text}</p>;
+              return <p key={i} className="text-justify">{block.text}</p>;
             })}
             <section aria-labelledby="sources" className="border-t border-line-strong pt-8">
               <h2 id="sources" className="heading-3">Nguồn tham khảo</h2>

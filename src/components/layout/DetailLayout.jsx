@@ -2,14 +2,14 @@ import { Link, useLang, useT } from '@/i18n';
 import { pageMeta, pages, topicPaths } from '@/seo/site-meta';
 import Register from '@/sections/home/Register';
 
-export default function DetailLayout({ path, title, breadcrumb, parent, meta, intro, fullWidthHeader = false, children }) {
+export default function DetailLayout({ path, title, breadcrumb, parent, meta, intro, articleHeader = false, children }) {
   const t = useT();
   const lang = useLang();
   return (
     <>
       {/* giới thiệu: breadcrumb + H1 + đoạn dẫn */}
       <section className="bg-hoadau pb-20 pt-24 text-on-dark">
-        <div className="container-site flex flex-col gap-7">
+        <div className={`container-site flex flex-col gap-7${articleHeader ? ' max-w-6xl' : ''}`}>
           <nav aria-label="Breadcrumb" className="eyebrow hero-in text-on-dark-soft">
             <Link to="/" className="text-on-dark-soft no-underline hover:text-on-dark">{t('home')}</Link>
             <span aria-hidden="true" className="mx-2">/</span>
@@ -20,9 +20,9 @@ export default function DetailLayout({ path, title, breadcrumb, parent, meta, in
             <span aria-current="page">{breadcrumb}</span>
           </nav>
           {meta}
-          <h1 className={fullWidthHeader ? 'heading-2' : 'heading-2 max-w-5xl'}>{title}</h1>
+          <h1 className={articleHeader ? 'heading-2 text-balance' : 'heading-2 max-w-5xl'}>{title}</h1>
           {intro.map((text) => (
-            <p key={text} className={`m-0 text-[17px] leading-relaxed text-stone${fullWidthHeader ? '' : ' max-w-3xl'}`}>{text}</p>
+            <p key={text} className={`m-0 text-[17px] leading-relaxed text-stone ${articleHeader ? 'text-justify' : 'max-w-3xl'}`}>{text}</p>
           ))}
         </div>
       </section>
